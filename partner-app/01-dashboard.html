@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner App — FO Dashboard | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%); }
+.partner-screen { background:var(--bg); min-height:812px; position:relative; }
+.partner-header { background:linear-gradient(135deg,#1D4ED8,#3B82F6); padding:44px 20px 20px; color:#fff; }
+.priority-card { background:#fff;border-radius:16px;padding:16px;margin:16px;box-shadow:var(--shadow-md);border-left:4px solid var(--danger);display:flex;gap:12px;align-items:center; }
+.farmer-row { display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--border); }
+.farmer-row:last-child { border-bottom:none; }
+.status-pill { padding:3px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700; }
+.status-on-track { background:var(--green-100);color:var(--green-800); }
+.status-delayed { background:var(--yellow-100);color:var(--yellow-600); }
+.status-stuck { background:var(--red-100);color:var(--red-500); }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1D4ED8;margin-bottom:12px;">Partner App — FO Dashboard</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="partner-screen">
+        <!-- Header -->
+        <div class="partner-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <div style="font-size:13px;opacity:.8;">Good Morning 👋</div>
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;">Suresh Bhosale</div>
+              <div style="font-size:12px;opacity:.75;margin-top:2px;">Field Officer · Vidarbha FPO</div>
+            </div>
+            <div class="avatar avatar-lg" style="background:rgba(255,255,255,.2);color:#fff;font-size:22px;border:2px solid rgba(255,255,255,.4);">SB</div>
+          </div>
+          <!-- KPI row -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
+            <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;">34</div>
+              <div style="font-size:10px;opacity:.8;">Farmers</div>
+            </div>
+            <div style="background:rgba(229,62,62,.3);border-radius:12px;padding:10px;text-align:center;border:1px solid rgba(255,100,100,.4);">
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;">7</div>
+              <div style="font-size:10px;opacity:.8;">Pending Approvals</div>
+            </div>
+            <div style="background:rgba(245,197,24,.2);border-radius:12px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;">3</div>
+              <div style="font-size:10px;opacity:.8;">Visits Today</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding-bottom:80px;">
+          <!-- Priority: Pending Approvals -->
+          <a href="02-approval.html" style="text-decoration:none;">
+            <div class="priority-card">
+              <div style="width:48px;height:48px;background:var(--red-100);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📋</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-main);">7 Pending Photo Approvals</div>
+                <div style="font-size:12px;color:var(--text-sub);margin-top:2px;">Farmers waiting for your review</div>
+              </div>
+              <div style="background:var(--danger);color:#fff;border-radius:var(--r-pill);padding:6px 14px;font-family:var(--font-head);font-size:13px;font-weight:700;">Review →</div>
+            </div>
+          </a>
+
+          <!-- Today's Visit -->
+          <div style="margin:0 16px 12px;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:16px;padding:16px;border:1.5px solid #BFDBFE;">
+            <div style="font-family:var(--font-head);font-size:12px;font-weight:600;color:#3B82F6;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;">RANDOM VISIT — TODAY</div>
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+              <div class="avatar avatar-md" style="background:#DBEAFE;color:#1D4ED8;">RP</div>
+              <div>
+                <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-main);">Raju Patil — Farm #KA-2241</div>
+                <div style="font-size:12px;color:var(--text-sub);">Akola Village · 4.2 km · Level 3</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button style="flex:1;height:40px;background:#3B82F6;color:#fff;border-radius:var(--r-pill);font-family:var(--font-head);font-size:13px;font-weight:600;border:none;cursor:pointer;">🗺️ Navigate</button>
+              <button style="flex:1;height:40px;background:rgba(59,130,246,.1);color:#3B82F6;border-radius:var(--r-pill);font-family:var(--font-head);font-size:13px;font-weight:600;border:1.5px solid #BFDBFE;cursor:pointer;">📞 Call</button>
+            </div>
+          </div>
+
+          <!-- Farmer List -->
+          <div style="margin:0 16px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--border);">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Assigned Farmers</div>
+              <div style="display:flex;gap:6px;">
+                <span class="chip chip-green" style="font-size:10px;">🟢 22</span>
+                <span class="chip chip-yellow" style="font-size:10px;">🟡 8</span>
+                <span class="chip chip-red" style="font-size:10px;">🔴 4</span>
+              </div>
+            </div>
+            <!-- Search -->
+            <div style="padding:10px 16px;border-bottom:1px solid var(--border);">
+              <div style="background:var(--slate-100);border-radius:var(--r-pill);padding:8px 14px;display:flex;align-items:center;gap:8px;">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span style="font-size:13px;color:var(--text-sub);">Search farmers...</span>
+              </div>
+            </div>
+            <!-- Rows -->
+            <a href="03-farm-monitor.html" style="text-decoration:none;">
+              <div class="farmer-row">
+                <div class="avatar avatar-sm" style="background:var(--green-100);color:var(--green-800);">RS</div>
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Rajesh Sharma</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Akola · Level 4 · 340 pts</div>
+                </div>
+                <span class="status-pill status-on-track">On Track</span>
+              </div>
+            </a>
+            <div class="farmer-row">
+              <div class="avatar avatar-sm" style="background:var(--yellow-100);color:var(--yellow-600);">MP</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Mohan Patil</div>
+                <div style="font-size:11px;color:var(--text-sub);">Akola · Level 3 · 210 pts</div>
+              </div>
+              <span class="status-pill status-delayed">Delayed</span>
+            </div>
+            <div class="farmer-row">
+              <div class="avatar avatar-sm" style="background:var(--red-100);color:var(--red-500);">VK</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Vijay Korde</div>
+                <div style="font-size:11px;color:var(--text-sub);">Washim · Level 2 · 85 pts</div>
+              </div>
+              <span class="status-pill status-stuck">Stuck</span>
+            </div>
+            <div class="farmer-row">
+              <div class="avatar avatar-sm" style="background:var(--green-100);color:var(--green-800);">SK</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Sunil Khedkar</div>
+                <div style="font-size:11px;color:var(--text-sub);">Amravati · Level 4 · 498 pts</div>
+              </div>
+              <span class="status-pill status-on-track">On Track</span>
+            </div>
+            <div style="padding:10px 16px;text-align:center;border-top:1px solid var(--border);">
+              <span style="font-size:12px;color:#3B82F6;font-weight:600;">View all 34 farmers →</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Nav (Partner) -->
+        <div class="bottom-nav" style="border-top:1.5px solid var(--border);">
+          <div class="nav-item active" style="color:#3B82F6;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Dashboard</span>
+          </div>
+          <a href="02-approval.html" class="nav-item" style="position:relative;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Approvals</span>
+            <div class="badge" style="top:-4px;right:8px;">7</div>
+          </a>
+          <a href="03-farm-monitor.html" class="nav-item">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Farm Map</span>
+          </a>
+          <div class="nav-item">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="../farmer-app/10-profile.html" style="color:#1D4ED8;font-weight:600;">← Farmer App</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="02-approval.html" style="color:#1D4ED8;font-weight:600;">Next: Photo Approval →</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Level Complete! | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; gap:32px; flex-wrap:wrap; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.cel-screen { background:linear-gradient(180deg,#1B6B2F 0%,#2E9944 50%,#fff 50%); min-height:812px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+/* Confetti */
+@keyframes confetti-fall { to { transform:translateY(900px) rotate(720deg); opacity:0; } }
+.cf { position:absolute; border-radius:2px; }
+.cf1{left:5%;top:5%;width:12px;height:6px;background:#F5C518;animation:confetti-fall 2s .1s both;}
+.cf2{left:15%;top:2%;width:8px;height:8px;background:#fff;border-radius:50%;animation:confetti-fall 2.4s .2s both;}
+.cf3{left:28%;top:8%;width:10px;height:4px;background:#FF6B35;animation:confetti-fall 1.8s 0s both;}
+.cf4{left:42%;top:3%;width:8px;height:8px;background:#F5C518;border-radius:50%;animation:confetti-fall 2.2s .3s both;}
+.cf5{left:55%;top:1%;width:12px;height:5px;background:#fff;animation:confetti-fall 2s .4s both;}
+.cf6{left:68%;top:6%;width:8px;height:8px;background:#F5C518;border-radius:50%;animation:confetti-fall 2.5s .1s both;}
+.cf7{left:78%;top:3%;width:10px;height:4px;background:#FF6B35;animation:confetti-fall 1.9s .5s both;}
+.cf8{left:88%;top:10%;width:8px;height:3px;background:#fff;animation:confetti-fall 2.3s .2s both;}
+.cf9{left:35%;top:0%;width:6px;height:6px;background:#3B82F6;border-radius:50%;animation:confetti-fall 2.1s .3s both;}
+.cf10{left:60%;top:4%;width:10px;height:10px;background:#E53E3E;border-radius:50%;animation:confetti-fall 2.4s .6s both;}
+.cf11{left:92%;top:8%;width:8px;height:4px;background:#F5C518;animation:confetti-fall 2s .1s both;}
+.cf12{left:22%;top:15%;width:10px;height:5px;background:#fff;animation:confetti-fall 2.2s .4s both;}
+/* Corn grow animation */
+@keyframes cornGrow { 0%{height:0;opacity:0}100%{height:var(--h);opacity:1} }
+.corn-stalk { width:12px; border-radius:4px 4px 0 0; animation:cornGrow 1.5s var(--ease) both; }
+/* Level badge */
+@keyframes bounceIn { 0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)} }
+.level-badge-big { animation:bounceIn .6s .2s both; }
+/* Stars */
+@keyframes starPop { 0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0deg)} }
+.star { font-size:32px; display:inline-block; }
+.star:nth-child(1){animation:starPop .4s .4s both;}
+.star:nth-child(2){animation:starPop .4s .6s both;}
+.star:nth-child(3){animation:starPop .4s .8s both;}
+/* Points fly */
+@keyframes ptFly { 0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-80px) scale(.5);opacity:0} }
+.pt-fly { animation:ptFly .8s .5s both; display:inline-block; }
+</style>
+</head>
+<body>
+
+<!-- Level Complete Celebration -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Level Complete — Celebration Screen</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="cel-screen">
+        <!-- Confetti -->
+        <div class="cf cf1"></div><div class="cf cf2"></div><div class="cf cf3"></div>
+        <div class="cf cf4"></div><div class="cf cf5"></div><div class="cf cf6"></div>
+        <div class="cf cf7"></div><div class="cf cf8"></div><div class="cf cf9"></div>
+        <div class="cf cf10"></div><div class="cf cf11"></div><div class="cf cf12"></div>
+
+        <!-- Top green section -->
+        <div style="padding:60px 24px 40px;text-align:center;color:#fff;position:relative;z-index:2;">
+          <!-- Corn stalks growing -->
+          <div style="display:flex;gap:8px;justify-content:center;align-items:flex-end;margin-bottom:20px;height:80px;">
+            <div class="corn-stalk" style="background:rgba(255,255,255,.3);--h:50px;animation-delay:.1s;"></div>
+            <div style="font-size:40px;animation:bounceIn .6s .3s both;display:inline-block;">🌽</div>
+            <div class="corn-stalk" style="background:rgba(255,255,255,.5);--h:70px;animation-delay:.2s;"></div>
+            <div style="font-size:52px;animation:bounceIn .6s .5s both;display:inline-block;">🌽</div>
+            <div class="corn-stalk" style="background:rgba(255,255,255,.3);--h:55px;animation-delay:.3s;"></div>
+          </div>
+
+          <div class="level-badge-big" style="background:var(--accent);border-radius:20px;display:inline-flex;align-items:center;gap:8px;padding:8px 20px;margin-bottom:12px;">
+            <span style="font-size:16px;">🌿</span>
+            <span style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--slate-900);">Level 4 Complete!</span>
+          </div>
+
+          <div style="font-family:var(--font-head);font-size:30px;font-weight:800;margin-bottom:4px;">Basal Fertilizer</div>
+          <div style="font-size:14px;opacity:.85;margin-bottom:16px;">Stage complete — you're growing strong! 💪</div>
+
+          <!-- Stars -->
+          <div style="display:flex;gap:4px;justify-content:center;">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+        </div>
+
+        <!-- White bottom section -->
+        <div style="flex:1;background:#fff;border-radius:32px 32px 0 0;padding:24px 20px 32px;position:relative;z-index:2;">
+          <!-- Points summary -->
+          <div style="font-size:11px;color:var(--text-sub);text-align:center;text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:12px;">Points Earned This Level</div>
+          <div style="display:flex;gap:10px;margin-bottom:20px;">
+            <div style="flex:1;background:var(--green-50);border-radius:14px;padding:14px;text-align:center;border:1.5px solid var(--green-200);">
+              <div style="font-size:22px;" class="pt-fly">🌽</div>
+              <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--primary);">+65</div>
+              <div style="font-size:11px;color:var(--text-sub);">Qty Points</div>
+            </div>
+            <div style="flex:1;background:var(--yellow-100);border-radius:14px;padding:14px;text-align:center;border:1.5px solid var(--yellow-400);">
+              <div style="font-size:22px;" class="pt-fly" style="animation-delay:.1s">💰</div>
+              <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--yellow-600);">+₹2.4K</div>
+              <div style="font-size:11px;color:var(--text-sub);">Money Goal</div>
+            </div>
+            <div style="flex:1;background:var(--orange-100);border-radius:14px;padding:14px;text-align:center;border:1.5px solid var(--orange-500);">
+              <div style="font-size:22px;">⭐</div>
+              <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--orange-500);">+40</div>
+              <div style="font-size:11px;color:var(--text-sub);">Score</div>
+            </div>
+          </div>
+
+          <!-- Updated goals -->
+          <div style="background:var(--slate-50);border-radius:16px;padding:16px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px;">🌽 Quantity Goal</span>
+              <span style="font-size:13px;font-weight:800;color:var(--primary);">32 / 50 Qtl <span style="color:var(--green-600);font-size:11px;">▲ was 24</span></span>
+            </div>
+            <div class="progress-bar-track" style="margin-bottom:10px;"><div class="progress-bar-fill green" style="width:64%"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px;">💰 Money Goal</span>
+              <span style="font-size:13px;font-weight:800;color:var(--yellow-600);">₹30.4K / ₹1.2L</span>
+            </div>
+            <div class="progress-bar-track"><div class="progress-bar-fill yellow" style="width:25%"></div></div>
+          </div>
+
+          <!-- Next level countdown -->
+          <div style="background:var(--green-50);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;border:1.5px solid var(--green-200);">
+            <div style="font-size:28px;">⏱️</div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--primary);">Level 5 unlocks in 17 days</div>
+              <div style="font-size:12px;color:var(--text-sub);">Early Crop Stage — Day 20</div>
+            </div>
+          </div>
+
+          <!-- Share + Continue -->
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ghost" style="height:48px;flex:1;font-size:14px;">📤 Share</button>
+            <a href="02-home.html" style="flex:2;"><button class="btn btn-primary btn-full" style="height:48px;font-size:14px;">Back to Farm 🌽</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Badge Unlocked Screen -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">New Badge Unlocked!</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div style="background:#fff;min-height:812px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;">
+        <div style="position:relative;margin-bottom:24px;">
+          <div style="width:120px;height:120px;background:linear-gradient(135deg,#F5C518,#D4A016);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;margin:0 auto;box-shadow:0 8px 30px rgba(245,197,24,.5);animation:bounceIn .6s both;"></div>
+          <div style="position:absolute;top:-10px;right:-10px;background:var(--primary);color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;animation:bounceIn .4s .4s both;">✓</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-sub);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;">New Badge Unlocked!</div>
+        <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text-main);margin-bottom:8px;">🏅 Product Champion</div>
+        <div style="font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:28px;">You scanned 3 UPL product QR codes in a single season. Keep authenticating!</div>
+
+        <div style="background:var(--yellow-100);border-radius:16px;padding:16px;width:100%;border:1.5px solid var(--yellow-400);margin-bottom:24px;">
+          <div style="font-size:12px;color:var(--yellow-600);font-weight:600;margin-bottom:8px;">BADGE BONUS</div>
+          <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--yellow-600);">+50 Season Score Points</div>
+          <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">Added to your FPO leaderboard rank</div>
+        </div>
+
+        <div style="display:flex;gap:10px;width:100%;">
+          <button class="btn btn-ghost" style="height:48px;flex:1;font-size:14px;">View All Badges</button>
+          <a href="02-home.html" style="flex:2;"><button class="btn btn-primary btn-full" style="height:48px;font-size:14px;">Continue →</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);width:100%;">
+  <a href="06-yes-no.html" style="color:var(--primary);font-weight:600;">← Yes/No</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="09-leaderboard.html" style="color:var(--primary);font-weight:600;">Next: Leaderboard →</a>
+</div>
+</body>
+</html>

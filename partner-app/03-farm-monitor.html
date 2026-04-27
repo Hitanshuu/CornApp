@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner App — Farm Monitor | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%); }
+.monitor-screen { background:var(--bg); min-height:812px; position:relative; }
+.timeline-step { display:flex; gap:12px; padding:12px 16px; position:relative; }
+.timeline-step:not(:last-child)::after { content:''; position:absolute; left:32px; top:54px; bottom:0; width:2px; background:var(--border); z-index:0; }
+.timeline-step.done-step:not(:last-child)::after { background:var(--green-600); }
+.step-dot-tl { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:10px; z-index:1; position:relative; }
+.step-dot-tl.done { background:var(--green-800); color:#fff; }
+.step-dot-tl.active { background:var(--accent); color:#333; box-shadow:0 0 0 4px var(--yellow-100); }
+.step-dot-tl.pending { background:var(--slate-200); color:var(--slate-400); }
+.step-dot-tl.missed { background:var(--red-100); color:var(--red-500); border:2px solid var(--red-500); }
+.step-card { flex:1; background:#fff; border-radius:12px; padding:12px; box-shadow:var(--shadow-sm); margin-bottom:4px; }
+.stress-btn { padding:4px 10px; border-radius:var(--r-pill); font-size:11px; font-weight:700; border:1.5px solid; cursor:pointer; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1D4ED8;margin-bottom:12px;">Per-Farmer — 10-Step Timeline</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="monitor-screen">
+        <!-- Header -->
+        <div style="background:#1D4ED8;padding:44px 16px 16px;color:#fff;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <a href="01-dashboard.html"><button style="background:none;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">← Farmers</button></a>
+            <div style="flex:1;font-family:var(--font-head);font-size:16px;font-weight:700;">Farm Monitor</div>
+            <button style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:var(--r-pill);padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;">📞 Call</button>
+          </div>
+          <!-- Farmer card -->
+          <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;">
+            <div class="avatar avatar-md" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.4);">RS</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-head);font-size:15px;font-weight:700;">Rajesh Sharma</div>
+              <div style="font-size:12px;opacity:.8;margin-top:2px;">Akola · Farm #KA-1234 · 2.3 acres</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--accent);">340</div>
+              <div style="font-size:10px;opacity:.7;">Season Pts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div style="background:#fff;padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:0;">
+          <div style="flex:1;text-align:center;border-right:1px solid var(--border);">
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--primary);">4/10</div>
+            <div style="font-size:10px;color:var(--text-sub);">Levels</div>
+          </div>
+          <div style="flex:1;text-align:center;border-right:1px solid var(--border);">
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--green-600);">On Track</div>
+            <div style="font-size:10px;color:var(--text-sub);">Status</div>
+          </div>
+          <div style="flex:1;text-align:center;border-right:1px solid var(--border);">
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--text-main);">Apr 15</div>
+            <div style="font-size:10px;color:var(--text-sub);">Sowing Date</div>
+          </div>
+          <div style="flex:1;text-align:center;">
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--text-main);">#12</div>
+            <div style="font-size:10px;color:var(--text-sub);">FPO Rank</div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding:8px 0 80px;">
+          <!-- 10-step timeline -->
+
+          <!-- Step 1: Done -->
+          <div class="timeline-step done-step">
+            <div class="step-dot-tl done">✓</div>
+            <div class="step-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">1. Land Preparation</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Pre-sowing · Apr 1</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <span class="chip chip-green" style="font-size:10px;">Approved</span>
+                  <div class="stress-btn" style="background:var(--green-100);color:var(--green-800);border-color:var(--green-200);">🟢 Healthy</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-sub);">Photo uploaded &amp; verified · +20 pts earned</div>
+            </div>
+          </div>
+
+          <!-- Step 2: Done -->
+          <div class="timeline-step done-step">
+            <div class="step-dot-tl done">✓</div>
+            <div class="step-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">2. Manure Application</div>
+                  <div style="font-size:11px;color:var(--text-sub);">10 days pre-sow · Apr 5</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <span class="chip chip-green" style="font-size:10px;">Approved</span>
+                  <div class="stress-btn" style="background:var(--green-100);color:var(--green-800);border-color:var(--green-200);">🟢 Healthy</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-sub);">Yes/No answered · Photo verified · +10 pts</div>
+            </div>
+          </div>
+
+          <!-- Step 3: Done -->
+          <div class="timeline-step done-step">
+            <div class="step-dot-tl done">✓</div>
+            <div class="step-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">3. Sowing Day</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Day 0 · Apr 15</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                  <span class="chip chip-green" style="font-size:10px;">All Tasks ✓</span>
+                  <div class="stress-btn" style="background:var(--green-100);color:var(--green-800);border-color:var(--green-200);">🟢 Healthy</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-sub);">QR scan, spacing photo, Copio spray QR — +65 pts</div>
+            </div>
+          </div>
+
+          <!-- Step 4: Active (pending approval) -->
+          <div class="timeline-step">
+            <div class="step-dot-tl active">4</div>
+            <div class="step-card" style="border:1.5px solid var(--accent);background:var(--yellow-100);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">4. Basal Fertilizer</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Day 3 · Apr 18 · In Progress</div>
+                </div>
+                <span class="chip chip-yellow" style="font-size:10px;">2 Pending</span>
+              </div>
+              <div style="font-size:11px;color:var(--slate-700);margin-bottom:8px;">Weed check done · <strong>2 photos awaiting your review</strong></div>
+              <div style="display:flex;gap:4px;margin-bottom:8px;">
+                <span class="stress-btn" style="background:var(--green-100);color:var(--green-800);border-color:var(--green-200);">🟢 Healthy</span>
+                <span class="stress-btn" style="background:var(--yellow-100);color:var(--yellow-600);border-color:var(--yellow-400);">🟡 Watch</span>
+                <span class="stress-btn" style="background:var(--red-100);color:var(--red-500);border-color:var(--red-500);">🔴 Critical</span>
+              </div>
+              <a href="02-approval.html"><button class="btn btn-primary btn-sm" style="height:34px;font-size:12px;">Review Photos →</button></a>
+            </div>
+          </div>
+
+          <!-- Steps 5-10: Upcoming -->
+          <div class="timeline-step">
+            <div class="step-dot-tl pending">5</div>
+            <div class="step-card" style="opacity:.6;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">5. Early Crop Stage</div>
+              <div style="font-size:11px;color:var(--text-sub);">Day 20 · Unlocks May 5</div>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-dot-tl pending">6</div>
+            <div class="step-card" style="opacity:.5;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">6. Herbicide Stage</div>
+              <div style="font-size:11px;color:var(--text-sub);">Day 30 · Unlocks May 15</div>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-dot-tl pending">7+</div>
+            <div class="step-card" style="opacity:.4;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Levels 7-10</div>
+              <div style="font-size:11px;color:var(--text-sub);">Insecticide → PGR → Grain → Harvest</div>
+            </div>
+          </div>
+
+          <!-- Schedule Visit -->
+          <div style="padding:16px;">
+            <button class="btn btn-full" style="height:52px;background:#EFF6FF;color:#1D4ED8;border:1.5px solid #BFDBFE;font-size:14px;font-weight:700;border-radius:var(--r-md);">📅 Schedule Farm Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="02-approval.html" style="color:#1D4ED8;font-weight:600;">← Approval</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="../fpo-owner-app/01-dashboard.html" style="color:#1D4ED8;font-weight:600;">Next: FPO Owner App →</a>
+</div>
+</body>
+</html>

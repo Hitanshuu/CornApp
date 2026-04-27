@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPL Admin — Mobile View | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#1E293B 0%,#334155 100%); }
+.admin-screen { background:var(--bg); min-height:812px; position:relative; }
+.admin-header { background:linear-gradient(135deg,#0F172A,#1E293B); padding:44px 20px 20px; color:#fff; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#94A3B8;margin-bottom:12px;">UPL Admin — Mobile</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="admin-screen">
+        <div class="admin-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div style="font-size:12px;opacity:.6;margin-bottom:2px;">UPL Command Center</div>
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">Nurture.Farm Admin</div>
+            </div>
+            <div style="position:relative;">
+              <div style="width:40px;height:40px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              </div>
+              <div class="badge" style="top:-2px;right:-2px;background:var(--danger);">4</div>
+            </div>
+          </div>
+          <!-- Season progress -->
+          <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div style="font-size:13px;font-weight:600;">Kharif 2025 · Day 42 of 90</div>
+              <span style="font-size:12px;font-weight:700;color:var(--accent);">47%</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;">
+              <div style="height:100%;background:linear-gradient(90deg,var(--accent),var(--green-600));border-radius:3px;width:47%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding:16px;padding-bottom:80px;">
+          <!-- KPI Cards -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);border-top:3px solid var(--primary);">
+              <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Active Farmers</div>
+              <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text-main);margin:4px 0;">47.8K</div>
+              <div style="font-size:11px;color:var(--green-600);font-weight:600;">↑ +2,341 this season</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);border-top:3px solid var(--accent);">
+              <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Avg Progress</div>
+              <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text-main);margin:4px 0;">38%</div>
+              <div style="font-size:11px;color:var(--green-600);font-weight:600;">Level 4.2 avg</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);border-top:3px solid var(--orange-500);">
+              <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">QR Compliance</div>
+              <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text-main);margin:4px 0;">71%</div>
+              <div style="font-size:11px;color:var(--green-600);font-weight:600;">↑ +14% baseline</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);border-top:3px solid var(--blue-500);">
+              <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Active FPOs</div>
+              <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text-main);margin:4px 0;">234</div>
+              <div style="font-size:11px;color:var(--green-600);font-weight:600;">18 new this season</div>
+            </div>
+          </div>
+
+          <!-- Critical Alerts -->
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px;">🚨 Critical Alerts</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+            <div style="background:#fff;border-radius:12px;padding:12px;border-left:3px solid var(--danger);box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:18px;">⚠️</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--danger);">47 farmers stuck — Vidarbha</div>
+                <div style="font-size:11px;color:var(--text-sub);">Level 4 stalled for 7+ days</div>
+              </div>
+              <button style="background:var(--danger);color:#fff;border-radius:var(--r-pill);border:none;padding:4px 10px;font-size:10px;font-weight:600;cursor:pointer;flex-shrink:0;">Act</button>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:12px;border-left:3px solid var(--yellow-500);box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:18px;">⏰</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--yellow-600);">Herbicide deadline in 3 days</div>
+                <div style="font-size:11px;color:var(--text-sub);">312 farmers in Telangana</div>
+              </div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:12px;border-left:3px solid var(--yellow-500);box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:18px;">📦</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--yellow-600);">Low stock — 8 FPOs</div>
+                <div style="font-size:11px;color:var(--text-sub);">UPL Karobiz herbicide</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FPO Leaderboard -->
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px;">🏆 FPO Leaderboard</div>
+          <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;">
+            <div style="padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#FEF9E7,#FFF8D6);">
+              <div style="font-size:20px;">🥇</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Vidarbha Agri FPO</div><div style="font-size:10px;color:var(--text-sub);">Maharashtra · 87 farmers</div></div>
+              <div style="text-align:right;"><div style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--yellow-600);">523</div><span class="chip chip-green" style="font-size:10px;">89%</span></div>
+            </div>
+            <div style="padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);">
+              <div style="font-size:20px;">🥈</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Krishna Agri FPO</div><div style="font-size:10px;color:var(--text-sub);">MP · 120 farmers</div></div>
+              <div style="text-align:right;"><div style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--primary);">498</div><span class="chip chip-green" style="font-size:10px;">84%</span></div>
+            </div>
+            <div style="padding:12px 14px;display:flex;align-items:center;gap:10px;">
+              <div style="font-size:20px;">🥉</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Marathwada Seeds FPO</div><div style="font-size:10px;color:var(--text-sub);">Maharashtra · 65 farmers</div></div>
+              <div style="text-align:right;"><div style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--primary);">467</div><span class="chip chip-yellow" style="font-size:10px;">76%</span></div>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px;">Quick Actions</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <a href="01-web-overview.html" style="text-decoration:none;">
+              <div style="background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow-sm);text-align:center;border:1.5px solid var(--border);">
+                <div style="font-size:24px;margin-bottom:6px;">📊</div>
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Full Dashboard</div>
+              </div>
+            </a>
+            <a href="02-farmer-drilldown.html" style="text-decoration:none;">
+              <div style="background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow-sm);text-align:center;border:1.5px solid var(--border);">
+                <div style="font-size:24px;margin-bottom:6px;">🔍</div>
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Farmer Lookup</div>
+              </div>
+            </a>
+            <div style="background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow-sm);text-align:center;border:1.5px solid var(--border);">
+              <div style="font-size:24px;margin-bottom:6px;">📤</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Export Report</div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow-sm);text-align:center;border:1.5px solid var(--border);">
+              <div style="font-size:24px;margin-bottom:6px;">🔔</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;">Push Alerts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav" style="background:#1E293B;border-top:1px solid rgba(255,255,255,.1);">
+          <div class="nav-item active" style="color:#fff;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Overview</span>
+          </div>
+          <div class="nav-item" style="color:rgba(255,255,255,.5);">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Map</span>
+          </div>
+          <div class="nav-item" style="color:rgba(255,255,255,.5);position:relative;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Alerts</span>
+            <div class="badge" style="background:var(--danger);">4</div>
+          </div>
+          <div class="nav-item" style="color:rgba(255,255,255,.5);">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="02-farmer-drilldown.html" style="color:#94A3B8;font-weight:600;">← Drill-Down</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="../index.html" style="color:#94A3B8;font-weight:600;">Back to Index</a>
+</div>
+</body>
+</html>

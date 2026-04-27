@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Leaderboard | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.lb-screen { background:var(--bg); min-height:812px; position:relative; }
+.lb-header { background:linear-gradient(135deg,#1B6B2F,#2E9944); padding:44px 20px 24px; }
+.tab-row { display:flex; background:rgba(255,255,255,.15); border-radius:var(--r-pill); padding:3px; }
+.tab { flex:1; padding:8px; text-align:center; font-family:var(--font-head); font-size:13px; font-weight:600; color:rgba(255,255,255,.7); border-radius:var(--r-pill); cursor:pointer; transition:all .2s ease; }
+.tab.active { background:#fff; color:var(--primary); }
+/* Podium */
+.podium { display:flex; align-items:flex-end; justify-content:center; gap:8px; padding:24px 16px 0; }
+.pod-card { display:flex; flex-direction:column; align-items:center; flex:1; }
+.pod-avatar-wrap { position:relative; margin-bottom:6px; }
+.pod-avatar { border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; color:#fff; }
+.pod-crown { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:20px; }
+.pod-rank-badge { position:absolute; bottom:-4px; right:-4px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:2px solid #fff; }
+.pod-base { width:100%; border-radius:12px 12px 0 0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; }
+/* Rank list */
+.rank-item { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#fff; margin-bottom:2px; }
+.rank-item:first-child { border-radius:12px 12px 0 0; }
+.rank-item:last-child { border-radius:0 0 12px 12px; }
+.rank-num { font-family:var(--font-head); font-size:15px; font-weight:800; width:28px; text-align:center; flex-shrink:0; }
+.rank-name { font-family:var(--font-head); font-size:13px; font-weight:700; }
+.rank-village { font-size:11px; color:var(--text-sub); }
+.rank-score { font-family:var(--font-head); font-size:15px; font-weight:800; color:var(--primary); margin-left:auto; }
+.rank-trend { font-size:12px; font-weight:600; }
+.rank-item.you-row { background:var(--green-50); border:2px solid var(--green-200); position:sticky; bottom:80px; border-radius:12px; margin:4px 0; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">FPO Leaderboard</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="lb-screen">
+        <!-- Header -->
+        <div class="lb-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:#fff;">Season Rankings</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;">Vidarbha FPO · Kharif 2025</div>
+            </div>
+            <div style="background:var(--accent);border-radius:12px;padding:8px 12px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:11px;font-weight:700;color:#333;">TOP 5 WIN</div>
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:800;color:#333;">₹500/Qtl</div>
+              <div style="font-size:10px;color:rgba(0,0,0,.6);">Bonus Price</div>
+            </div>
+          </div>
+          <div class="tab-row">
+            <div class="tab active">My FPO</div>
+            <div class="tab">All India</div>
+          </div>
+        </div>
+
+        <!-- Motivator banner -->
+        <div style="background:linear-gradient(90deg,#FEF9E7,#FFF8D6);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--yellow-400);">
+          <span style="font-size:16px;">🎯</span>
+          <span style="font-size:12px;font-weight:600;color:var(--yellow-600);">You're 120 pts behind #5 — complete Level 4 to climb!</span>
+        </div>
+
+        <div class="screen-content" style="padding-bottom:80px;">
+          <!-- Podium top 3 -->
+          <div style="background:#fff;padding-bottom:0;border-radius:0 0 24px 24px;margin-bottom:4px;">
+            <div class="podium">
+              <!-- 2nd place -->
+              <div class="pod-card">
+                <div class="pod-avatar-wrap">
+                  <div class="pod-avatar" style="width:52px;height:52px;font-size:18px;background:linear-gradient(135deg,#9CA3AF,#6B7280);">MP</div>
+                  <div class="pod-rank-badge" style="background:var(--silver);color:#fff;">2</div>
+                </div>
+                <div style="font-family:var(--font-head);font-size:11px;font-weight:700;text-align:center;margin-bottom:4px;color:var(--text-main);">Mohan Patil</div>
+                <div style="font-size:10px;color:var(--text-sub);text-align:center;margin-bottom:8px;">Akola</div>
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--text-main);margin-bottom:8px;">542 pts</div>
+                <div class="pod-base" style="background:linear-gradient(180deg,#E5E7EB,#D1D5DB);height:80px;">
+                </div>
+              </div>
+              <!-- 1st place -->
+              <div class="pod-card">
+                <div class="pod-avatar-wrap">
+                  <div class="pod-crown">👑</div>
+                  <div class="pod-avatar" style="width:64px;height:64px;font-size:22px;background:linear-gradient(135deg,#F5C518,#D4A016);color:#333;">RK</div>
+                  <div class="pod-rank-badge" style="background:var(--gold);color:#333;">1</div>
+                </div>
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;text-align:center;margin-bottom:4px;color:var(--text-main);">Ramesh Kumar</div>
+                <div style="font-size:10px;color:var(--text-sub);text-align:center;margin-bottom:8px;">Washim</div>
+                <div style="font-family:var(--font-head);font-size:15px;font-weight:800;color:var(--yellow-600);margin-bottom:8px;">687 pts</div>
+                <div class="pod-base" style="background:linear-gradient(180deg,#FEF9E7,#F5C518);height:100px;">
+                </div>
+              </div>
+              <!-- 3rd place -->
+              <div class="pod-card">
+                <div class="pod-avatar-wrap">
+                  <div class="pod-avatar" style="width:52px;height:52px;font-size:18px;background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff;">SK</div>
+                  <div class="pod-rank-badge" style="background:var(--bronze);color:#fff;">3</div>
+                </div>
+                <div style="font-family:var(--font-head);font-size:11px;font-weight:700;text-align:center;margin-bottom:4px;color:var(--text-main);">Sunil Khedkar</div>
+                <div style="font-size:10px;color:var(--text-sub);text-align:center;margin-bottom:8px;">Amravati</div>
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--text-main);margin-bottom:8px;">498 pts</div>
+                <div class="pod-base" style="background:linear-gradient(180deg,#FEF3C7,#CD7F32);height:60px;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rank list -->
+          <div style="padding:0 16px;margin-top:8px;">
+            <div style="font-family:var(--font-head);font-size:12px;font-weight:600;color:var(--text-sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding:0 4px;">ALL RANKINGS</div>
+            <div style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);">
+              <div class="rank-item">
+                <div class="rank-num" style="color:var(--gold);">4</div>
+                <div class="avatar avatar-sm" style="background:#E8F5EB;">AP</div>
+                <div><div class="rank-name">Ashok Pawar</div><div class="rank-village">Buldhana · Lvl 6</div></div>
+                <div style="margin-left:auto;text-align:right;">
+                  <div class="rank-score">478</div>
+                  <div class="rank-trend" style="color:var(--green-600);">▲ 4</div>
+                </div>
+              </div>
+              <div class="rank-item" style="background:linear-gradient(90deg,#FFFBEB,#FFF8D6);">
+                <div class="rank-num" style="color:var(--primary);">5</div>
+                <div class="avatar avatar-sm" style="background:var(--yellow-100);">VJ</div>
+                <div><div class="rank-name">Vijay Jadhav</div><div class="rank-village">Yavatmal · Lvl 5</div></div>
+                <div style="margin-left:auto;text-align:right;">
+                  <div class="rank-score" style="color:var(--yellow-600);">460</div>
+                  <div style="font-size:10px;color:var(--yellow-600);font-weight:700;">🏆 BONUS ZONE</div>
+                </div>
+              </div>
+              <div class="rank-item">
+                <div class="rank-num" style="color:var(--text-sub);">6</div>
+                <div class="avatar avatar-sm" style="background:#EFF6FF;">PG</div>
+                <div><div class="rank-name">Prakash Gawali</div><div class="rank-village">Nagpur · Lvl 5</div></div>
+                <div style="margin-left:auto;text-align:right;">
+                  <div class="rank-score">412</div>
+                  <div class="rank-trend" style="color:var(--red-500);">▼ 2</div>
+                </div>
+              </div>
+              <!-- ... more rows placeholder -->
+              <div class="rank-item" style="background:var(--slate-50);justify-content:center;">
+                <div style="font-size:12px;color:var(--text-sub);">... 5 more farmers ...</div>
+              </div>
+
+              <!-- You — pinned -->
+              <div class="rank-item you-row">
+                <div class="rank-num" style="color:var(--primary);">12</div>
+                <div class="avatar avatar-sm" style="background:var(--green-200);color:var(--green-800);font-weight:800;">RS</div>
+                <div>
+                  <div class="rank-name" style="color:var(--primary);">Rajesh Sharma <span style="color:var(--orange-500);font-size:11px;">(You)</span></div>
+                  <div class="rank-village">Akola · Lvl 4</div>
+                </div>
+                <div style="margin-left:auto;text-align:right;">
+                  <div class="rank-score">340</div>
+                  <div style="font-size:10px;color:var(--orange-500);font-weight:700;">120 pts to #5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Season reward info -->
+          <div style="margin:16px;background:linear-gradient(135deg,#FEF9E7,#E8F5EB);border-radius:16px;padding:16px;border:1.5px solid var(--green-200);">
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;">🏆 Season End Rewards</div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow-sm);">
+                <div style="font-size:16px;margin-bottom:4px;">🥇</div>
+                <div style="font-family:var(--font-head);font-size:11px;font-weight:700;color:var(--yellow-600);">Rank 1</div>
+                <div style="font-size:10px;color:var(--text-sub);">+₹500/Qtl</div>
+              </div>
+              <div style="flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow-sm);">
+                <div style="font-size:16px;margin-bottom:4px;">🥈</div>
+                <div style="font-family:var(--font-head);font-size:11px;font-weight:700;color:var(--silver);">Rank 2-3</div>
+                <div style="font-size:10px;color:var(--text-sub);">+₹300/Qtl</div>
+              </div>
+              <div style="flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:var(--shadow-sm);">
+                <div style="font-size:16px;margin-bottom:4px;">🥉</div>
+                <div style="font-family:var(--font-head);font-size:11px;font-weight:700;color:var(--bronze);">Rank 4-5</div>
+                <div style="font-size:10px;color:var(--text-sub);">+₹150/Qtl</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <a href="02-home.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Home</span></a>
+          <a href="03-level-detail.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My Farm</span></a>
+          <a href="09-leaderboard.html" class="nav-item active"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Leaderboard</span></a>
+          <a href="10-profile.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Profile</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="08-pending-approval.html" style="color:var(--primary);font-weight:600;">← Pending</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="10-profile.html" style="color:var(--primary);font-weight:600;">Next: Profile →</a>
+</div>
+</body>
+</html>

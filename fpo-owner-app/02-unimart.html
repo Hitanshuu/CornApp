@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPO Owner — UNIMART | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#FEF9E7 0%,#E8F5EB 100%); }
+.product-card { background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);display:flex;gap:12px;align-items:center;margin-bottom:10px; }
+.product-icon-box { width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0; }
+.stock-badge { padding:4px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700; }
+.stock-ok { background:var(--green-100);color:var(--green-800); }
+.stock-low { background:var(--red-100);color:var(--red-500); }
+.stock-mid { background:var(--yellow-100);color:var(--yellow-600); }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#92400E;margin-bottom:12px;">UNIMART Store</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div style="background:var(--bg);min-height:812px;position:relative;">
+        <!-- Header -->
+        <div style="background:linear-gradient(135deg,#92400E,#B45309);padding:44px 16px 20px;color:#fff;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <a href="01-dashboard.html"><button style="background:none;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">← Back</button></a>
+            <div style="flex:1;font-family:var(--font-head);font-size:17px;font-weight:800;">🏪 UNIMART Store</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">24</div>
+              <div style="font-size:10px;opacity:.8;">Products</div>
+            </div>
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">₹2.1L</div>
+              <div style="font-size:10px;opacity:.8;">Revenue</div>
+            </div>
+            <div style="background:rgba(229,62,62,.3);border-radius:10px;padding:10px;text-align:center;border:1px solid rgba(255,100,100,.4);">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">3</div>
+              <div style="font-size:10px;opacity:.8;">Low Stock</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding:16px;padding-bottom:80px;">
+          <!-- Low stock alert -->
+          <div style="background:var(--red-100);border-radius:12px;padding:12px;margin-bottom:16px;border:1.5px solid var(--red-500);">
+            <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--red-500);margin-bottom:6px;">⚠️ Low Stock Alert</div>
+            <div style="font-size:12px;color:var(--slate-700);">UPL Karobiz, DKC 9144, UPL Copio — reorder needed</div>
+          </div>
+
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:12px;">Product Catalog</div>
+
+          <!-- Products -->
+          <div class="product-card">
+            <div class="product-icon-box" style="background:var(--green-100);">🌽</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">UPL DKC 9144</div>
+              <div style="font-size:11px;color:var(--text-sub);">Hybrid Corn Seed · 5kg pack</div>
+              <div style="font-size:12px;font-weight:600;color:var(--primary);margin-top:3px;">₹2,400 / bag</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <span class="stock-badge stock-ok">48 bags</span>
+              <button style="background:var(--primary);color:#fff;border-radius:var(--r-pill);border:none;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;">Sell</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon-box" style="background:var(--blue-100);">🧪</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">UPL Karobiz</div>
+              <div style="font-size:11px;color:var(--text-sub);">Herbicide · 500ml</div>
+              <div style="font-size:12px;font-weight:600;color:var(--primary);margin-top:3px;">₹380 / bottle</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <span class="stock-badge stock-low">8 left ⚠️</span>
+              <button style="background:var(--red-500);color:#fff;border-radius:var(--r-pill);border:none;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;">Reorder</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon-box" style="background:var(--orange-100);">🌿</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">UPL Copio</div>
+              <div style="font-size:11px;color:var(--text-sub);">Fungicide Spray · 250ml</div>
+              <div style="font-size:12px;font-weight:600;color:var(--primary);margin-top:3px;">₹520 / bottle</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <span class="stock-badge stock-low">12 left ⚠️</span>
+              <button style="background:var(--red-500);color:#fff;border-radius:var(--r-pill);border:none;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;">Reorder</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon-box" style="background:var(--yellow-100);">🌱</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">UPL Insecticide X</div>
+              <div style="font-size:11px;color:var(--text-sub);">Insecticide · 1L</div>
+              <div style="font-size:12px;font-weight:600;color:var(--primary);margin-top:3px;">₹680 / bottle</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <span class="stock-badge stock-mid">25 units</span>
+              <button style="background:var(--primary);color:#fff;border-radius:var(--r-pill);border:none;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;">Sell</button>
+            </div>
+          </div>
+
+          <!-- Recent purchases -->
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin:16px 0 10px;">Recent Purchases</div>
+          <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);">
+            <table class="data-table" style="font-size:12px;">
+              <thead>
+                <tr><th>Farmer</th><th>Product</th><th>Qty</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><div style="font-weight:600;">Rajesh S.</div></td><td>DKC 9144</td><td>2 bags</td><td style="color:var(--text-sub);">Apr 14</td></tr>
+                <tr><td><div style="font-weight:600;">Mohan P.</div></td><td>Karobiz</td><td>3 btl</td><td style="color:var(--text-sub);">Apr 18</td></tr>
+                <tr><td><div style="font-weight:600;">Sunil K.</div></td><td>Copio</td><td>1 btl</td><td style="color:var(--text-sub);">Apr 15</td></tr>
+                <tr><td><div style="font-weight:600;">Ashok P.</div></td><td>Insect. X</td><td>2 btl</td><td style="color:var(--text-sub);">Apr 20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <a href="01-dashboard.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dashboard</span></a>
+          <a href="02-unimart.html" class="nav-item active" style="color:#92400E;"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="currentColor" stroke-width="2"/><path d="M3 9l2.45-4.9A2 2 0 017.24 3h9.52a2 2 0 011.8 1.1L21 9" stroke="currentColor" stroke-width="2"/></svg><span>UNIMART</span></a>
+          <a href="03-harvest.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="currentColor" stroke-width="2"/></svg><span>Harvest</span></a>
+          <div class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="01-dashboard.html" style="color:#92400E;font-weight:600;">← FPO Dashboard</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="03-harvest.html" style="color:#92400E;font-weight:600;">Next: Harvest →</a>
+</div>
+</body>
+</html>

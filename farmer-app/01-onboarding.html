@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Onboarding | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.screens-row { display:flex; gap:32px; flex-wrap:wrap; justify-content:center; }
+/* ---- Splash ---- */
+.splash-bg { background:linear-gradient(180deg,#1B6B2F 0%,#227A38 60%,#3CB554 100%); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 24px; min-height:812px; text-align:center; position:relative; overflow:hidden; }
+.splash-bg::before { content:''; position:absolute; bottom:-60px; left:-40px; right:-40px; height:180px; background:rgba(255,255,255,.06); border-radius:60% 60% 0 0; }
+.logo-mark { width:80px; height:80px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 8px 30px rgba(0,0,0,.2); }
+.logo-mark svg { width:44px; height:44px; }
+.app-name { font-family:var(--font-head); font-size:32px; font-weight:800; color:#fff; }
+.app-tagline { font-size:16px; color:rgba(255,255,255,.8); margin-top:8px; margin-bottom:48px; }
+.splash-illus { width:200px; height:160px; margin:0 auto 40px; position:relative; z-index:1; }
+.corn-plant { width:40px; height:120px; background:linear-gradient(180deg,#4CAF50,#2E9944); border-radius:4px 4px 0 0; position:absolute; bottom:0; }
+.corn-plant::after { content:'🌽'; position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:28px; }
+.corn1 { left:20px; height:90px; } .corn2 { left:80px; height:120px; } .corn3 { left:140px; height:100px; }
+/* ---- Goal Screen ---- */
+.goal-screen { background:#fff; min-height:812px; display:flex; flex-direction:column; }
+.goal-header { padding:24px 20px 16px; background:linear-gradient(180deg,#F2FAF3,#fff); }
+.progress-steps { display:flex; gap:6px; margin-bottom:20px; }
+.prog-step { flex:1; height:4px; border-radius:2px; background:var(--border); }
+.prog-step.done { background:var(--primary); }
+.goal-title { font-family:var(--font-head); font-size:24px; font-weight:800; color:var(--text-main); line-height:1.2; }
+.goal-sub { font-size:14px; color:var(--text-sub); margin-top:6px; }
+.goal-body { flex:1; padding:24px 20px; }
+.goal-illus { width:120px; height:120px; background:var(--yellow-100); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-size:56px; }
+.slider-val { font-family:var(--font-head); font-size:42px; font-weight:800; color:var(--primary); text-align:center; margin:16px 0 8px; }
+.slider-unit { font-size:16px; color:var(--text-sub); text-align:center; margin-bottom:24px; }
+.range-slider { width:100%; -webkit-appearance:none; height:8px; border-radius:4px; background:linear-gradient(90deg,var(--primary) 60%,var(--border) 60%); outline:none; }
+.range-slider::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; border-radius:50%; background:var(--primary); box-shadow:0 2px 8px rgba(27,107,47,.4); cursor:pointer; }
+.range-labels { display:flex; justify-content:space-between; font-size:12px; color:var(--text-sub); margin-top:6px; }
+.goal-hint { background:var(--green-50); border-radius:12px; padding:12px 14px; margin-top:20px; font-size:13px; color:var(--green-800); display:flex; gap:8px; align-items:flex-start; }
+.goal-footer { padding:20px; border-top:1px solid var(--border); }
+/* ---- Confirm Screen ---- */
+.confirm-screen { background:#fff; min-height:812px; display:flex; flex-direction:column; }
+.confirm-hero { background:linear-gradient(180deg,#1B6B2F,#2E9944); padding:32px 24px; text-align:center; color:#fff; }
+.confirm-body { flex:1; padding:24px 20px; }
+.goal-card-confirm { border-radius:20px; padding:20px; margin-bottom:16px; }
+.goal-card-confirm.green-card { background:linear-gradient(135deg,#E8F5EB,#B8E6C1); border:2px solid var(--green-200); }
+.goal-card-confirm.yellow-card { background:linear-gradient(135deg,#FEF9E7,#F5C518 180%); border:2px solid var(--yellow-400); }
+.ring-container { display:flex; align-items:center; gap:16px; }
+.confirm-footer { padding:20px; }
+</style>
+</head>
+<body>
+<div class="screens-row">
+
+  <!-- Screen 1: Splash -->
+  <div>
+    <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Splash / Welcome</p>
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="splash-bg">
+          <div class="logo-mark">
+            <svg viewBox="0 0 44 44" fill="none">
+              <circle cx="22" cy="22" r="20" fill="#E8F5EB"/>
+              <text x="22" y="28" text-anchor="middle" font-size="22" fill="#1B6B2F">🌽</text>
+            </svg>
+          </div>
+          <div class="app-name">Nurture.Farm</div>
+          <div class="app-tagline">Grow More. Earn More. Win More.</div>
+          <div class="splash-illus">
+            <div class="corn-plant corn1"></div>
+            <div class="corn-plant corn2"></div>
+            <div class="corn-plant corn3"></div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:16px;padding:16px;margin-bottom:32px;text-align:left;">
+            <div style="font-size:13px;opacity:.8;margin-bottom:4px;">Season 1 — Kharif 2025</div>
+            <div style="font-size:16px;font-weight:700;">Your corn growing season starts now!</div>
+          </div>
+          <button class="btn btn-yellow btn-full btn-lg">Start My Season →</button>
+          <div style="margin-top:16px;font-size:13px;opacity:.6;">Already have an account? Sign in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Money Goal -->
+  <div>
+    <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Step 1 — Set Money Goal</p>
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="goal-screen">
+          <div class="goal-header">
+            <div class="status-bar" style="padding:0;height:auto;margin-bottom:12px;">
+              <span style="font-size:12px;font-weight:600;">9:41</span>
+              <span style="font-size:12px;">●●●</span>
+            </div>
+            <div class="progress-steps">
+              <div class="prog-step done"></div>
+              <div class="prog-step"></div>
+              <div class="prog-step"></div>
+            </div>
+            <div class="goal-title">How much do you want to earn? 💰</div>
+            <div class="goal-sub">Set your money goal for this corn season</div>
+          </div>
+          <div class="goal-body">
+            <div class="goal-illus">💰</div>
+            <div class="slider-val">₹1,20,000</div>
+            <div class="slider-unit">per acre this season</div>
+            <input type="range" class="range-slider" min="50000" max="500000" value="120000" style="width:100%">
+            <div class="range-labels"><span>₹50,000</span><span>₹5,00,000</span></div>
+            <div class="goal-hint">
+              <span>💡</span>
+              <span>Farmers following UPL's Package of Practice earn on average <strong>₹1.4 lakh/acre</strong></span>
+            </div>
+            <div style="margin-top:20px;padding:16px;background:var(--green-50);border-radius:12px;">
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:600;color:var(--text-sub);margin-bottom:8px;">WHAT THIS MEANS</div>
+              <div style="font-size:14px;color:var(--text-main);">Complete all 10 growing levels to unlock your full earning potential</div>
+            </div>
+          </div>
+          <div class="goal-footer">
+            <button class="btn btn-primary btn-full">Continue →</button>
+            <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-sub);">Step 1 of 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Quantity Goal -->
+  <div>
+    <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Step 2 — Set Quantity Goal</p>
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="goal-screen">
+          <div class="goal-header">
+            <div class="status-bar" style="padding:0;height:auto;margin-bottom:12px;">
+              <span style="font-size:12px;font-weight:600;">9:41</span>
+              <span style="font-size:12px;">●●●</span>
+            </div>
+            <div class="progress-steps">
+              <div class="prog-step done"></div>
+              <div class="prog-step done"></div>
+              <div class="prog-step"></div>
+            </div>
+            <div class="goal-title">What's your harvest goal? 🌽</div>
+            <div class="goal-sub">Set your quantity target for this season</div>
+          </div>
+          <div class="goal-body">
+            <div class="goal-illus">🌽</div>
+            <div class="slider-val">50</div>
+            <div class="slider-unit">Quintal per acre</div>
+            <input type="range" class="range-slider" min="20" max="150" value="50" style="width:100%;background:linear-gradient(90deg,var(--green-800) 43%,var(--border) 43%)">
+            <div class="range-labels"><span>20 Qtl</span><span>150 Qtl</span></div>
+            <div class="goal-hint">
+              <span>💡</span>
+              <span>With UPL DKC 9144 seeds + proper POP, you can achieve up to <strong>70 quintals/acre</strong></span>
+            </div>
+            <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="background:var(--green-50);border-radius:12px;padding:14px;text-align:center;">
+                <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--primary);">50</div>
+                <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">Your Goal</div>
+              </div>
+              <div style="background:var(--yellow-100);border-radius:12px;padding:14px;text-align:center;">
+                <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--yellow-600);">70</div>
+                <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">POP Target</div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-footer">
+            <button class="btn btn-primary btn-full">Continue →</button>
+            <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-sub);">Step 2 of 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 4: Goals Confirmed -->
+  <div>
+    <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Step 3 — Goals Set!</p>
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="confirm-screen">
+          <div class="confirm-hero">
+            <div style="font-size:48px;margin-bottom:8px;">🎯</div>
+            <div style="font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:4px;">Your Goals Are Set!</div>
+            <div style="font-size:14px;opacity:.85;">Season 1 — Kharif 2025</div>
+          </div>
+          <div class="confirm-body">
+            <div style="font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--text-sub);margin-bottom:12px;text-transform:uppercase;letter-spacing:.8px;">YOUR SEASON GOALS</div>
+            <div class="goal-card-confirm yellow-card">
+              <div class="ring-container">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#F5C518" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="163" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+                </svg>
+                <div>
+                  <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">Money Goal</div>
+                  <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--yellow-600);">₹1,20,000</div>
+                  <div style="font-size:12px;color:var(--text-sub);">₹0 earned so far</div>
+                </div>
+              </div>
+              <div class="progress-bar-track" style="margin-top:12px;"><div class="progress-bar-fill yellow" style="width:0%"></div></div>
+            </div>
+            <div class="goal-card-confirm green-card">
+              <div class="ring-container">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#1B6B2F" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="163" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+                </svg>
+                <div>
+                  <div style="font-size:11px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">Quantity Goal</div>
+                  <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--primary);">50 Quintal</div>
+                  <div style="font-size:12px;color:var(--text-sub);">0 Qtl harvested so far</div>
+                </div>
+              </div>
+              <div class="progress-bar-track" style="margin-top:12px;"><div class="progress-bar-fill green" style="width:0%"></div></div>
+            </div>
+            <div style="background:var(--green-50);border-radius:12px;padding:14px;margin-top:12px;">
+              <div style="font-size:13px;color:var(--green-800);">Complete all <strong>10 growing levels</strong> to reach your goals. Your Field Officer will guide you every step. 🚀</div>
+            </div>
+          </div>
+          <div style="padding:20px;">
+            <a href="02-home.html"><button class="btn btn-primary btn-full btn-lg">Start Growing! 🌱</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Nav -->
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="../index.html" style="color:var(--primary);font-weight:600;">← Back to Index</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="02-home.html" style="color:var(--primary);font-weight:600;">Next: Home Screen →</a>
+</div>
+</body>
+</html>

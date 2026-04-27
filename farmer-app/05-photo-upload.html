@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Photo Upload | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; gap:32px; flex-wrap:wrap; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.photo-screen { background:#fff; min-height:812px; position:relative; display:flex; flex-direction:column; }
+/* Camera view */
+.camera-view { height:320px; background:linear-gradient(160deg,#1a3020,#0d1b0f); position:relative; overflow:hidden; flex-shrink:0; }
+.cam-scene { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+/* Grid overlay */
+.grid-overlay { position:absolute; inset:0; z-index:2; }
+.grid-h { position:absolute; left:0; right:0; height:1px; background:rgba(255,255,255,.2); }
+.grid-v { position:absolute; top:0; bottom:0; width:1px; background:rgba(255,255,255,.2); }
+/* instruction overlay */
+.cam-instruction { position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,.5); padding:12px 16px; z-index:5; display:flex; align-items:center; gap:8px; }
+/* Preview screen */
+.preview-bar { background:var(--slate-900); height:260px; position:relative; overflow:hidden; flex-shrink:0; }
+/* Pending screen */
+.pending-hero { background:linear-gradient(135deg,#EFF6FF,#DBEAFE); padding:32px 24px; text-align:center; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.spinner-ring { width:60px; height:60px; border:4px solid #DBEAFE; border-top-color:#3B82F6; border-radius:50%; animation:spin 1s linear infinite; margin:0 auto 16px; }
+</style>
+</head>
+<body>
+
+<!-- Camera Screen -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Photo Upload — Camera</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="photo-screen">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;gap:12px;padding:44px 16px 12px;background:#fff;border-bottom:1px solid var(--border);">
+          <a href="03-level-detail.html"><button class="back-btn" style="background:none;border:none;color:var(--primary);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;">← Back</button></a>
+          <div style="flex:1;font-family:var(--font-head);font-size:16px;font-weight:700;">Seed Spacing Photo</div>
+        </div>
+
+        <div class="camera-view">
+          <div class="cam-scene">
+            <!-- Simulated farm scene -->
+            <div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(180deg,transparent,rgba(100,60,10,.5));"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;display:flex;gap:24px;padding:20px;align-items:flex-end;justify-content:center;">
+              <div style="width:16px;height:60px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;opacity:.7;"></div>
+              <div style="width:16px;height:80px;background:linear-gradient(180deg,#66BB6A,#388E3C);border-radius:4px 4px 0 0;opacity:.8;"></div>
+              <div style="width:16px;height:55px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;opacity:.7;"></div>
+              <div style="width:16px;height:70px;background:linear-gradient(180deg,#81C784,#43A047);border-radius:4px 4px 0 0;opacity:.7;"></div>
+              <div style="width:16px;height:65px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;opacity:.7;"></div>
+            </div>
+          </div>
+          <!-- Grid -->
+          <div class="grid-overlay">
+            <div class="grid-h" style="top:33%;"></div>
+            <div class="grid-h" style="top:66%;"></div>
+            <div class="grid-v" style="left:33%;"></div>
+            <div class="grid-v" style="left:66%;"></div>
+          </div>
+          <!-- Measurement guide -->
+          <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(245,197,24,.9);border-radius:8px;padding:4px 10px;z-index:5;">
+            <div style="font-size:11px;font-weight:700;color:#333;">← 20cm spacing →</div>
+          </div>
+          <div class="cam-instruction">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span style="font-size:12px;color:#fff;">Show 3-4 seeds in a row with spacing visible</span>
+          </div>
+          <!-- Camera controls -->
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:60px 24px 20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.6));z-index:6;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path d="M9 12a3 3 0 106 0 3 3 0 00-6 0"/><path d="M21 12c0 1.2-.504 2.4-1.508 3.276L12 21l-7.492-5.724A5.984 5.984 0 013 12c0-3.314 2.686-6 6-6h6c3.314 0 6 2.686 6 6z"/></svg>
+            </div>
+            <div style="width:64px;height:64px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.4);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);"></div>
+            <div style="width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M4.07 13.08A8 8 0 0120 10.8m-.07.12A8 8 0 014 13.2"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instruction card -->
+        <div style="padding:16px;flex:1;">
+          <div style="background:var(--yellow-100);border-radius:14px;padding:14px;border:1.5px solid var(--yellow-400);margin-bottom:16px;">
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--yellow-600);margin-bottom:6px;">📏 How to take this photo</div>
+            <ul style="font-size:12px;color:var(--slate-700);padding-left:16px;line-height:2;">
+              <li>Stand directly above the seed row</li>
+              <li>Show at least 3 seeds in frame</li>
+              <li>Spacing should be ~20cm between seeds</li>
+              <li>Good lighting — no shadows on seeds</li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:16px;">
+            <span class="chip chip-green">+15 Qty pts</span>
+            <span class="chip chip-grey">Requires FO approval</span>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a href="03-level-detail.html" style="flex:1;"><button class="btn btn-ghost btn-full" style="height:48px;">Cancel</button></a>
+            <a href="08-pending-approval.html" style="flex:2;"><button class="btn btn-primary btn-full" style="height:48px;">📸 Take Photo</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pending Approval Screen -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Photo Uploaded — Pending Review</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="photo-screen">
+        <!-- Status bar -->
+        <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+
+        <div style="padding:20px;">
+          <!-- Submitted photo preview -->
+          <div style="background:var(--slate-100);border-radius:16px;overflow:hidden;height:200px;margin-bottom:16px;position:relative;">
+            <div style="height:100%;background:linear-gradient(160deg,#2d4a30,#1a3020);display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:60px;opacity:.4;">🌾</div>
+            </div>
+            <div style="position:absolute;top:12px;right:12px;background:var(--yellow-500);color:#333;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;">Submitted</div>
+          </div>
+
+          <!-- Pending status -->
+          <div class="pending-hero" style="border-radius:16px;margin-bottom:16px;">
+            <div class="spinner-ring"></div>
+            <div style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--text-main);margin-bottom:6px;">Awaiting Field Officer Review</div>
+            <div style="font-size:13px;color:var(--text-sub);">Your Field Officer Suresh will review this photo. You'll get a notification when approved.</div>
+          </div>
+
+          <!-- What happens next -->
+          <div style="background:var(--green-50);border-radius:14px;padding:16px;margin-bottom:16px;">
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--primary);margin-bottom:10px;">What happens next?</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:28px;height:28px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;">1</div>
+                <div style="font-size:13px;color:var(--text-main);">FO reviews your photo (usually within 2-4 hours)</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:28px;height:28px;background:var(--yellow-500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#333;flex-shrink:0;">2</div>
+                <div style="font-size:13px;color:var(--text-main);">You get a push notification on your phone</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:28px;height:28px;background:var(--green-600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;">3</div>
+                <div style="font-size:13px;color:var(--text-main);"><strong>+15 Qty points</strong> added to your season score!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification mockup -->
+          <div style="background:var(--slate-900);border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center;margin-bottom:16px;">
+            <div style="width:36px;height:36px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌽</div>
+            <div>
+              <div style="font-size:12px;color:#fff;font-weight:600;font-family:var(--font-head);">Nurture.Farm · Preview</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;">Your FO approved your photo! +15 Qty points earned 🎉</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;">
+            <a href="02-home.html" style="flex:1;"><button class="btn btn-ghost btn-full" style="height:48px;font-size:14px;">← Home</button></a>
+            <a href="03-level-detail.html" style="flex:1;"><button class="btn btn-primary btn-full" style="height:48px;font-size:14px;">Back to Level</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);width:100%;">
+  <a href="04-qr-scan.html" style="color:var(--primary);font-weight:600;">← QR Scan</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="06-yes-no.html" style="color:var(--primary);font-weight:600;">Next: Yes/No Question →</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPO Owner — Harvest Aggregation | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#FEF9E7 0%,#E8F5EB 100%); }
+.harvest-card { background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);margin-bottom:10px;border-left:4px solid var(--green-600); }
+.harvest-card.pending-payment { border-left-color:var(--yellow-500); }
+.payment-chip { padding:4px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#92400E;margin-bottom:12px;">Harvest Aggregation</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div style="background:var(--bg);min-height:812px;position:relative;">
+        <div style="background:linear-gradient(135deg,#92400E,#B45309);padding:44px 16px 20px;color:#fff;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <a href="01-dashboard.html"><button style="background:none;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">← Back</button></a>
+            <div style="flex:1;font-family:var(--font-head);font-size:17px;font-weight:800;">🌽 Harvest Aggregation</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">12</div>
+              <div style="font-size:10px;opacity:.8;">Ready to Sell</div>
+            </div>
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;">286</div>
+              <div style="font-size:10px;opacity:.8;">Total Qtl</div>
+            </div>
+            <div style="background:rgba(245,197,24,.2);border-radius:10px;padding:10px;text-align:center;border:1px solid rgba(245,197,24,.4);">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--accent);">₹48L</div>
+              <div style="font-size:10px;opacity:.8;">Est. Value</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding:16px;padding-bottom:80px;">
+          <!-- Season close banner -->
+          <div style="background:linear-gradient(135deg,#FEF9E7,#FFF8D6);border-radius:14px;padding:14px;margin-bottom:16px;border:1.5px solid var(--yellow-400);display:flex;gap:10px;align-items:center;">
+            <div style="font-size:24px;">🏆</div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--yellow-600);">Season End — Premium Price Active!</div>
+              <div style="font-size:12px;color:var(--slate-700);">Top 5 farmers get ₹500/qtl bonus. Verify scores before closing.</div>
+            </div>
+          </div>
+
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px;">Farmers Ready to Harvest</div>
+
+          <!-- Harvest cards -->
+          <div class="harvest-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="avatar avatar-sm" style="background:var(--yellow-100);color:#92400E;">RK</div>
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Ramesh Kumar</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Rank #1 · 687 pts</div>
+                </div>
+              </div>
+              <span class="payment-chip" style="background:var(--green-100);color:var(--green-800);">✓ Paid</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;margin-bottom:8px;">
+              <div style="background:var(--slate-50);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--text-main);">40 Qtl</div>
+                <div style="color:var(--text-sub);">Quantity</div>
+              </div>
+              <div style="background:var(--slate-50);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--green-800);">13.2%</div>
+                <div style="color:var(--text-sub);">Moisture</div>
+              </div>
+              <div style="background:var(--yellow-100);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--yellow-600);">+₹500/q</div>
+                <div style="color:var(--text-sub);">Bonus Rate</div>
+              </div>
+            </div>
+            <div style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--primary);">₹92,000 paid ✓</div>
+          </div>
+
+          <div class="harvest-card pending-payment">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="avatar avatar-sm" style="background:var(--green-100);color:var(--green-800);">RS</div>
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Rajesh Sharma</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Rank #12 · 340 pts</div>
+                </div>
+              </div>
+              <span class="payment-chip" style="background:var(--yellow-100);color:var(--yellow-600);">⏳ Pending</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;margin-bottom:8px;">
+              <div style="background:var(--slate-50);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--text-main);">32 Qtl</div>
+                <div style="color:var(--text-sub);">Expected</div>
+              </div>
+              <div style="background:var(--yellow-100);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--yellow-600);">16.1%</div>
+                <div style="color:var(--text-sub);">Moisture ⚠️</div>
+              </div>
+              <div style="background:var(--slate-50);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--text-sub);">Standard</div>
+                <div style="color:var(--text-sub);">Rate</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--orange-500);margin-bottom:8px;">⚠️ Moisture above 14% — ask farmer to dry further</div>
+            <div style="display:flex;gap:8px;">
+              <button style="flex:1;height:36px;background:var(--green-800);color:#fff;border-radius:var(--r-pill);border:none;font-size:12px;font-weight:600;cursor:pointer;">Confirm Receipt</button>
+              <button style="flex:1;height:36px;background:var(--yellow-100);color:var(--yellow-600);border-radius:var(--r-pill);border:1.5px solid var(--yellow-400);font-size:12px;font-weight:600;cursor:pointer;">Ask to Redry</button>
+            </div>
+          </div>
+
+          <div class="harvest-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="avatar avatar-sm">MP</div>
+                <div>
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Mohan Patil</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Rank #2 · 542 pts</div>
+                </div>
+              </div>
+              <span class="payment-chip" style="background:var(--green-100);color:var(--green-800);">✓ Paid</span>
+            </div>
+            <div style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--primary);">₹78,000 paid · 38 Qtl @ 12.8%</div>
+          </div>
+
+          <!-- Season close CTA -->
+          <div style="margin-top:16px;background:var(--green-50);border-radius:14px;padding:16px;border:1.5px solid var(--green-200);">
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;">Season Close Checklist</div>
+            <div style="font-size:12px;color:var(--slate-700);line-height:2;">
+              ✅ Payments for 8 farmers confirmed<br>
+              ⏳ 4 farmers payment pending<br>
+              🏆 Top 5 bonus rates applied<br>
+              📊 Final scores locked after all payments
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-top:12px;height:44px;font-size:14px;">Close Season &amp; Submit to UPL →</button>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <a href="01-dashboard.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dashboard</span></a>
+          <a href="02-unimart.html" class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="currentColor" stroke-width="2"/><path d="M3 9l2.45-4.9A2 2 0 017.24 3h9.52a2 2 0 011.8 1.1L21 9" stroke="currentColor" stroke-width="2"/></svg><span>UNIMART</span></a>
+          <a href="03-harvest.html" class="nav-item active" style="color:#92400E;"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="currentColor" stroke-width="2"/></svg><span>Harvest</span></a>
+          <div class="nav-item"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="02-unimart.html" style="color:#92400E;font-weight:600;">← UNIMART</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="../admin-dashboard/01-web-overview.html" style="color:#92400E;font-weight:600;">Next: Admin Dashboard →</a>
+</div>
+</body>
+</html>

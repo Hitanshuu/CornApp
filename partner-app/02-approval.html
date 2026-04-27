@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner App — Photo Approval | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; gap:32px; flex-wrap:wrap; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%); }
+.appr-screen { background:#fff; min-height:812px; position:relative; display:flex; flex-direction:column; }
+.photo-fullscreen { height:280px; background:linear-gradient(160deg,#2d4a30,#1a3020); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.zoom-badge { position:absolute;top:12px;right:12px;background:rgba(0,0,0,.5);color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- Approval Screen -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1D4ED8;margin-bottom:12px;">FO Photo Approval Screen</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="appr-screen">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;gap:12px;padding:44px 16px 12px;background:#1D4ED8;color:#fff;">
+          <a href="01-dashboard.html"><button style="background:none;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">← Back</button></a>
+          <div style="flex:1;font-family:var(--font-head);font-size:16px;font-weight:700;">Photo Review</div>
+          <span style="background:rgba(255,255,255,.2);border-radius:var(--r-pill);padding:4px 10px;font-size:12px;font-weight:600;">7 remaining</span>
+        </div>
+
+        <!-- Farmer info bar -->
+        <div style="background:#EFF6FF;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #BFDBFE;">
+          <div class="avatar avatar-sm" style="background:#DBEAFE;color:#1D4ED8;">RS</div>
+          <div style="flex:1;">
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Rajesh Sharma</div>
+            <div style="font-size:11px;color:var(--text-sub);">Level 3 — Sowing Day · Seed Spacing Photo</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:var(--text-sub);">Submitted</div>
+            <div style="font-size:11px;font-weight:600;color:var(--text-main);">2 hrs ago</div>
+          </div>
+        </div>
+
+        <!-- Full screen photo -->
+        <div class="photo-fullscreen">
+          <!-- Simulated field photo -->
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(50,100,30,.6),rgba(10,20,10,.9));"></div>
+          <div style="position:absolute;bottom:0;left:0;right:0;display:flex;gap:20px;padding:20px;justify-content:center;align-items:flex-end;">
+            <div style="width:14px;height:55px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;"></div>
+            <div style="width:14px;height:75px;background:linear-gradient(180deg,#66BB6A,#388E3C);border-radius:4px 4px 0 0;"></div>
+            <div style="width:14px;height:60px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;"></div>
+            <div style="width:14px;height:70px;background:linear-gradient(180deg,#81C784,#43A047);border-radius:4px 4px 0 0;"></div>
+            <div style="width:14px;height:50px;background:linear-gradient(180deg,#4CAF50,#2E7D32);border-radius:4px 4px 0 0;"></div>
+          </div>
+          <!-- Measurement indicator added by farmer -->
+          <div style="position:absolute;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(245,197,24,.9);border-radius:6px;padding:3px 8px;z-index:5;">
+            <div style="font-size:10px;font-weight:700;color:#333;">← 18cm spacing →</div>
+          </div>
+          <div class="zoom-badge">🔍 Pinch to zoom</div>
+          <!-- Photo counter -->
+          <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;">
+            <div style="width:16px;height:4px;background:#fff;border-radius:2px;"></div>
+            <div style="width:16px;height:4px;background:rgba(255,255,255,.4);border-radius:2px;"></div>
+            <div style="width:16px;height:4px;background:rgba(255,255,255,.4);border-radius:2px;"></div>
+          </div>
+        </div>
+
+        <!-- Activity context -->
+        <div style="padding:14px 16px;background:var(--slate-50);border-bottom:1px solid var(--border);">
+          <div style="display:flex;gap:16px;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">Activity</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text-main);margin-top:2px;">Seed Spacing</div>
+            </div>
+            <div style="width:1px;background:var(--border);"></div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">POP Req.</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text-main);margin-top:2px;">20cm spacing</div>
+            </div>
+            <div style="width:1px;background:var(--border);"></div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">Points</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--primary);margin-top:2px;">+15 Qty</div>
+            </div>
+            <div style="width:1px;background:var(--border);"></div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-sub);font-weight:600;text-transform:uppercase;">Level</div>
+              <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text-main);margin-top:2px;">Day 0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agronomist stress check (for agronomist role) -->
+        <div style="padding:12px 16px;background:#fff;border-bottom:1px solid var(--border);">
+          <div style="font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:8px;">CROP STRESS ASSESSMENT</div>
+          <div style="display:flex;gap:8px;">
+            <button style="flex:1;height:36px;background:var(--green-100);color:var(--green-800);border-radius:var(--r-pill);border:1.5px solid var(--green-200);font-size:12px;font-weight:700;cursor:pointer;">🟢 Healthy</button>
+            <button style="flex:1;height:36px;background:var(--yellow-100);color:var(--yellow-600);border-radius:var(--r-pill);border:1.5px solid var(--yellow-400);font-size:12px;font-weight:700;cursor:pointer;">🟡 Watch</button>
+            <button style="flex:1;height:36px;background:var(--red-100);color:var(--red-500);border-radius:var(--r-pill);border:1.5px solid var(--red-500);font-size:12px;font-weight:700;cursor:pointer;">🔴 Critical</button>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div style="padding:12px 16px;background:#fff;border-bottom:1px solid var(--border);">
+          <div style="font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:6px;">ADD NOTE (Optional)</div>
+          <div style="background:var(--slate-100);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text-sub);">Tap to add a note for this farmer...</div>
+        </div>
+
+        <!-- Approve / Reject -->
+        <div style="padding:16px;display:flex;gap:10px;flex:1;align-items:flex-end;">
+          <!-- Reject -->
+          <div style="flex:1;">
+            <div style="font-size:11px;color:var(--text-sub);text-align:center;margin-bottom:6px;">Select reason if rejecting</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
+              <span class="chip chip-grey" style="cursor:pointer;font-size:10px;">Too blurry</span>
+              <span class="chip chip-grey" style="cursor:pointer;font-size:10px;">Wrong angle</span>
+              <span class="chip chip-grey" style="cursor:pointer;font-size:10px;">Spacing wrong</span>
+            </div>
+            <button class="btn btn-danger btn-full" style="height:52px;font-size:15px;">✗ Reject</button>
+          </div>
+          <!-- Approve -->
+          <div style="flex:1.2;">
+            <div style="height:40px;"></div>
+            <a href="01-dashboard.html">
+              <button class="btn btn-primary btn-full" style="height:52px;font-size:15px;background:var(--primary);">✓ Approve</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Approval Queue Screen -->
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1D4ED8;margin-bottom:12px;">Approval Queue (7 Pending)</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div style="background:var(--bg);min-height:812px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:44px 16px 12px;background:#1D4ED8;color:#fff;">
+          <a href="01-dashboard.html"><button style="background:none;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">← Back</button></a>
+          <div style="flex:1;font-family:var(--font-head);font-size:16px;font-weight:700;">Approval Queue</div>
+        </div>
+
+        <div style="padding:12px;">
+          <!-- Queue items -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="02-approval.html" style="text-decoration:none;">
+              <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);display:flex;gap:12px;align-items:center;border-left:4px solid var(--danger);">
+                <div style="width:56px;height:56px;background:linear-gradient(160deg,#2d4a30,#1a3020);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🌾</div>
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Rajesh Sharma</div>
+                  <div style="font-size:11px;color:var(--text-sub);">Seed Spacing · Level 3 · 2h ago</div>
+                  <div style="display:flex;gap:4px;margin-top:4px;">
+                    <span class="chip chip-green" style="font-size:10px;">+15 pts</span>
+                    <span class="chip chip-red" style="font-size:10px;">Urgent</span>
+                  </div>
+                </div>
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+            </a>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);display:flex;gap:12px;align-items:center;border-left:4px solid var(--yellow-500);">
+              <div style="width:56px;height:56px;background:linear-gradient(160deg,#3d4a2d,#2a3020);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📷</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Mohan Patil</div>
+                <div style="font-size:11px;color:var(--text-sub);">Field Prep Photo · Level 1 · 4h ago</div>
+                <div style="display:flex;gap:4px;margin-top:4px;">
+                  <span class="chip chip-yellow" style="font-size:10px;">+20 pts</span>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);display:flex;gap:12px;align-items:center;border-left:4px solid var(--border);">
+              <div style="width:56px;height:56px;background:linear-gradient(160deg,#2d3d4a,#1a2030);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🌿</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">Sunil Khedkar</div>
+                <div style="font-size:11px;color:var(--text-sub);">Weed Check Photo · Level 4 · 6h ago</div>
+                <div style="display:flex;gap:4px;margin-top:4px;">
+                  <span class="chip chip-green" style="font-size:10px;">+10 pts</span>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div style="background:var(--slate-50);border-radius:14px;padding:14px;text-align:center;">
+              <div style="font-size:12px;color:var(--text-sub);">4 more pending approvals...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);width:100%;">
+  <a href="01-dashboard.html" style="color:#1D4ED8;font-weight:600;">← FO Dashboard</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="03-farm-monitor.html" style="color:#1D4ED8;font-weight:600;">Next: Farm Monitor →</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nurture.Farm — Interactive Design Prototype</title>
+<link rel="stylesheet" href="assets/styles/global.css">
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#0F172A; color:#fff; font-family:var(--font-body); min-height:100vh; }
+
+/* Hero */
+.hero { background:linear-gradient(135deg,#0F172A 0%,#1B6B2F 50%,#1E293B 100%); padding:60px 40px; text-align:center; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231B6B2F' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.hero-logo { display:inline-flex; align-items:center; gap:12px; margin-bottom:24px; position:relative; }
+.hero-logo-icon { width:56px; height:56px; background:var(--primary); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 8px 24px rgba(27,107,47,.5); }
+.hero-title { font-family:var(--font-head); font-size:20px; font-weight:800; color:#fff; }
+.hero h1 { font-family:var(--font-head); font-size:clamp(28px,5vw,52px); font-weight:800; line-height:1.1; margin-bottom:16px; position:relative; }
+.hero h1 span { color:var(--accent); }
+.hero p { font-size:16px; color:rgba(255,255,255,.7); max-width:600px; margin:0 auto 32px; line-height:1.7; position:relative; }
+.hero-badges { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
+.hero-badge { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:var(--r-pill); padding:6px 16px; font-size:13px; font-weight:600; }
+.hero-badge.green { background:rgba(27,107,47,.3); border-color:var(--green-600); color:var(--accent); }
+
+/* Flow diagram */
+.flow-section { background:#0F172A; padding:40px; }
+.flow-title { font-family:var(--font-head); font-size:20px; font-weight:700; color:#fff; text-align:center; margin-bottom:8px; }
+.flow-sub { font-size:14px; color:rgba(255,255,255,.5); text-align:center; margin-bottom:32px; }
+.flow-diagram { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; max-width:1000px; margin:0 auto; }
+.flow-node { background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.15); border-radius:12px; padding:12px 16px; text-align:center; flex-shrink:0; }
+.flow-node .fn-icon { font-size:24px; margin-bottom:6px; }
+.flow-node .fn-title { font-family:var(--font-head); font-size:12px; font-weight:700; color:#fff; }
+.flow-node .fn-sub { font-size:10px; color:rgba(255,255,255,.5); margin-top:2px; }
+.flow-arrow { font-size:20px; color:var(--green-600); margin:0 8px; flex-shrink:0; }
+.flow-arrow.down { transform:rotate(90deg); }
+
+/* App sections */
+.apps-section { background:#1E293B; padding:40px; }
+.section-title-big { font-family:var(--font-head); font-size:24px; font-weight:800; color:#fff; margin-bottom:8px; }
+.section-sub { font-size:14px; color:rgba(255,255,255,.5); margin-bottom:32px; }
+.app-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-bottom:40px; }
+
+/* App card */
+.app-card { border-radius:20px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,.4); transition:transform .2s ease, box-shadow .2s ease; }
+.app-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,.5); }
+.app-card-header { padding:20px; display:flex; align-items:center; gap:12px; }
+.app-card-icon { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.app-card-info { flex:1; }
+.app-card-name { font-family:var(--font-head); font-size:16px; font-weight:800; color:#fff; }
+.app-card-users { font-size:12px; opacity:.7; margin-top:2px; }
+.app-card-platform { font-size:11px; background:rgba(255,255,255,.15); border-radius:var(--r-pill); padding:3px 10px; font-weight:600; color:rgba(255,255,255,.9); display:inline-block; margin-top:4px; }
+.screens-list { padding:0 20px 20px; }
+.screen-link { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; margin-bottom:4px; text-decoration:none; transition:background .15s ease; }
+.screen-link:hover { background:rgba(255,255,255,.1); }
+.screen-num { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:11px; font-weight:700; flex-shrink:0; }
+.screen-name { font-size:13px; font-weight:600; color:rgba(255,255,255,.9); }
+.screen-desc { font-size:11px; color:rgba(255,255,255,.45); margin-top:1px; }
+.screen-link-arrow { margin-left:auto; color:rgba(255,255,255,.3); font-size:14px; }
+
+/* Farmer app */
+.farmer-card { background:linear-gradient(135deg,#1B6B2F,#2E9944); }
+.farmer-num { background:rgba(255,255,255,.2); color:#fff; }
+
+/* Partner app */
+.partner-card { background:linear-gradient(135deg,#1D4ED8,#3B82F6); }
+.partner-num { background:rgba(255,255,255,.2); color:#fff; }
+
+/* FPO card */
+.fpo-card { background:linear-gradient(135deg,#92400E,#B45309); }
+.fpo-num { background:rgba(255,255,255,.2); color:#fff; }
+
+/* Admin card */
+.admin-card { background:linear-gradient(135deg,#0F172A,#334155); border:1.5px solid rgba(255,255,255,.1); }
+.admin-num { background:rgba(255,255,255,.15); color:#fff; }
+
+/* Flow annotations */
+.annotation { background:rgba(245,197,24,.1); border:1px solid rgba(245,197,24,.3); border-radius:10px; padding:10px 14px; font-size:12px; color:rgba(255,255,255,.8); display:flex; gap:8px; align-items:flex-start; }
+
+/* Footer */
+footer { background:#0F172A; padding:32px 40px; border-top:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.footer-brand { font-family:var(--font-head); font-size:16px; font-weight:700; color:rgba(255,255,255,.5); }
+.footer-info { font-size:12px; color:rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="hero-logo-icon">🌽</div>
+    <div class="hero-title">Nurture.Farm</div>
+  </div>
+  <h1>Gamified Corn Growing<br><span>Interactive Design Prototype</span></h1>
+  <p>A complete high-fidelity prototype for the UPL Nurture.Farm app — covering all 4 user roles, 19 screens, and the full corn growing season gamification flow.</p>
+  <div class="hero-badges">
+    <div class="hero-badge green">🌽 4 User Roles</div>
+    <div class="hero-badge green">📱 19 Screens</div>
+    <div class="hero-badge">10 Growing Levels</div>
+    <div class="hero-badge">47,800+ Farmers</div>
+    <div class="hero-badge">Season: Kharif 2025</div>
+  </div>
+</div>
+
+<!-- User Flow Diagram -->
+<div class="flow-section">
+  <div class="flow-title">How the Approval Loop Works</div>
+  <div class="flow-sub">The core mechanic: farmer activities → FO approves → points instantly awarded</div>
+  <div class="flow-diagram">
+    <div class="flow-node">
+      <div class="fn-icon">👨‍🌾</div>
+      <div class="fn-title">Farmer</div>
+      <div class="fn-sub">Completes activity<br>(scan, photo, yes/no)</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="fn-icon">📤</div>
+      <div class="fn-title">Submits</div>
+      <div class="fn-sub">Upload to Partner<br>app queue</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#3B82F6;">
+      <div class="fn-icon">👨‍💼</div>
+      <div class="fn-title">Field Officer</div>
+      <div class="fn-sub">Reviews on<br>Partner App</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:var(--accent);">
+      <div class="fn-icon">⭐</div>
+      <div class="fn-title">Points Awarded</div>
+      <div class="fn-sub">Real-time → Farmer<br>notified instantly</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#92400E;">
+      <div class="fn-icon">🏆</div>
+      <div class="fn-title">FPO Rank</div>
+      <div class="fn-sub">Score updates<br>leaderboard</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:var(--primary);">
+      <div class="fn-icon">📊</div>
+      <div class="fn-title">UPL Admin</div>
+      <div class="fn-sub">Monitors compliance<br>& progress</div>
+    </div>
+  </div>
+
+  <!-- Season journey -->
+  <div style="max-width:900px;margin:32px auto 0;">
+    <div class="flow-sub" style="margin-bottom:16px;">The 10-Level Corn Growing Season</div>
+    <div style="display:flex;gap:4px;align-items:center;overflow-x:auto;padding-bottom:8px;">
+      <div style="background:var(--green-800);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;">
+        <div style="font-size:14px;margin-bottom:3px;">🌿</div>
+        <div style="font-size:10px;font-weight:700;color:#fff;">L1</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.7);">Land Prep</div>
+      </div>
+      <div style="color:var(--green-600);font-size:12px;">→</div>
+      <div style="background:var(--green-700);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;">
+        <div style="font-size:14px;margin-bottom:3px;">🌱</div>
+        <div style="font-size:10px;font-weight:700;color:#fff;">L2</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.7);">Manure</div>
+      </div>
+      <div style="color:var(--green-600);font-size:12px;">→</div>
+      <div style="background:var(--accent);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;box-shadow:0 0 12px rgba(245,197,24,.4);">
+        <div style="font-size:14px;margin-bottom:3px;">🌽</div>
+        <div style="font-size:10px;font-weight:800;color:#333;">L3</div>
+        <div style="font-size:9px;color:rgba(0,0,0,.7);">Sowing Day</div>
+      </div>
+      <div style="color:var(--green-600);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;border:1px solid rgba(255,255,255,.2);">
+        <div style="font-size:14px;margin-bottom:3px;">🌾</div>
+        <div style="font-size:10px;font-weight:700;color:#fff;">L4</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.6);">Basal Fert.</div>
+      </div>
+      <div style="color:rgba(255,255,255,.2);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.6;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.5);">L5</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.3);">Early Crop</div>
+      </div>
+      <div style="color:rgba(255,255,255,.1);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.5;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);">L6</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.25);">Herbicide</div>
+      </div>
+      <div style="color:rgba(255,255,255,.1);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.4;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.3);">L7</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.2);">Insect. 1</div>
+      </div>
+      <div style="color:rgba(255,255,255,.08);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.35;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.25);">L8</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.15);">Ins+PGR</div>
+      </div>
+      <div style="color:rgba(255,255,255,.06);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.3;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.2);">L9</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.12);">Grain Fill</div>
+      </div>
+      <div style="color:rgba(255,255,255,.05);font-size:12px;">→</div>
+      <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:72px;opacity:.25;">
+        <div style="font-size:14px;margin-bottom:3px;">🔒</div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.15);">L10</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.1);">Harvest</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5);"><div style="width:12px;height:12px;background:var(--green-700);border-radius:3px;"></div>Completed</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5);"><div style="width:12px;height:12px;background:var(--accent);border-radius:3px;"></div>Active (Rajesh - Day 3)</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5);"><div style="width:12px;height:12px;background:rgba(255,255,255,.1);border-radius:3px;border:1px solid rgba(255,255,255,.2);"></div>Upcoming</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5);"><div style="width:12px;height:12px;background:rgba(255,255,255,.05);border-radius:3px;"></div>Locked</div>
+    </div>
+  </div>
+</div>
+
+<!-- App Screens -->
+<div class="apps-section">
+  <div class="section-title-big">Prototype Screens</div>
+  <div class="section-sub">Click any screen to view the full-fidelity design in your browser</div>
+
+  <div class="app-grid">
+
+    <!-- Farmer App -->
+    <div class="app-card farmer-card">
+      <div class="app-card-header">
+        <div class="app-card-icon" style="background:rgba(255,255,255,.2);">🌽</div>
+        <div class="app-card-info">
+          <div class="app-card-name">Farmer App</div>
+          <div class="app-card-users">Rajesh Sharma · Akola · Season 1</div>
+          <span class="app-card-platform">iOS + Android · 375px</span>
+        </div>
+      </div>
+      <div class="screens-list">
+        <a href="farmer-app/01-onboarding.html" class="screen-link">
+          <div class="screen-num farmer-num">1</div>
+          <div><div class="screen-name">Onboarding & Goal Setting</div><div class="screen-desc">Money goal + Quantity goal sliders → Season start</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/02-home.html" class="screen-link">
+          <div class="screen-num farmer-num">2</div>
+          <div><div class="screen-name">Home Screen</div><div class="screen-desc">Dual progress rings + Level map + Active level card</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/03-level-detail.html" class="screen-link">
+          <div class="screen-num farmer-num">3</div>
+          <div><div class="screen-name">Level Detail</div><div class="screen-desc">Sub-activities with points, sequential unlock logic</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/04-qr-scan.html" class="screen-link">
+          <div class="screen-num farmer-num">4</div>
+          <div><div class="screen-name">QR Scan Activity</div><div class="screen-desc">Camera → scan → success burst + flying points</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/05-photo-upload.html" class="screen-link">
+          <div class="screen-num farmer-num">5</div>
+          <div><div class="screen-name">Photo Upload</div><div class="screen-desc">Camera with guide overlay + pending approval state</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/06-yes-no.html" class="screen-link">
+          <div class="screen-num farmer-num">6</div>
+          <div><div class="screen-name">Yes/No Question</div><div class="screen-desc">Branching: YES unlocks product QR, NO = instant points</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/07-celebration.html" class="screen-link">
+          <div class="screen-num farmer-num">7</div>
+          <div><div class="screen-name">Level Celebration</div><div class="screen-desc">Confetti + corn grow animation + progress bar fill</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/08-pending-approval.html" class="screen-link">
+          <div class="screen-num farmer-num">8</div>
+          <div><div class="screen-name">Pending Approvals</div><div class="screen-desc">Approval queue + push notification mockup</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/09-leaderboard.html" class="screen-link">
+          <div class="screen-num farmer-num">9</div>
+          <div><div class="screen-name">Leaderboard</div><div class="screen-desc">Podium + FPO rankings + season reward banner</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="farmer-app/10-profile.html" class="screen-link">
+          <div class="screen-num farmer-num">10</div>
+          <div><div class="screen-name">Profile & Badges</div><div class="screen-desc">Season score + badge shelf + UNIMART card</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Partner App -->
+    <div class="app-card partner-card">
+      <div class="app-card-header">
+        <div class="app-card-icon" style="background:rgba(255,255,255,.2);">👨‍💼</div>
+        <div class="app-card-info">
+          <div class="app-card-name">Partner App</div>
+          <div class="app-card-users">Suresh Bhosale · Field Officer · 34 farmers</div>
+          <span class="app-card-platform">Android Only · 375px</span>
+        </div>
+      </div>
+      <div class="screens-list">
+        <a href="partner-app/01-dashboard.html" class="screen-link">
+          <div class="screen-num partner-num">1</div>
+          <div><div class="screen-name">FO Dashboard</div><div class="screen-desc">Pending approvals inbox + today's random visit + farmer list</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="partner-app/02-approval.html" class="screen-link">
+          <div class="screen-num partner-num">2</div>
+          <div><div class="screen-name">Photo Approval</div><div class="screen-desc">Full-screen photo review + approve/reject + stress flags</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="partner-app/03-farm-monitor.html" class="screen-link">
+          <div class="screen-num partner-num">3</div>
+          <div><div class="screen-name">Farm Monitor</div><div class="screen-desc">Per-farmer 10-step timeline + FO notes + visit schedule</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Annotation -->
+      <div style="padding:0 20px 20px;">
+        <div class="annotation">
+          <span>💡</span>
+          <span><strong>Approval Loop:</strong> When FO approves a photo, farmer gets real-time push notification + points instantly awarded. This is the core retention mechanic.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FPO Owner App -->
+    <div class="app-card fpo-card">
+      <div class="app-card-header">
+        <div class="app-card-icon" style="background:rgba(255,255,255,.2);">🏪</div>
+        <div class="app-card-info">
+          <div class="app-card-name">FPO Owner App</div>
+          <div class="app-card-users">Vidarbha Agri FPO · UNIMART Store · 87 farmers</div>
+          <span class="app-card-platform">iOS + Android · 375px</span>
+        </div>
+      </div>
+      <div class="screens-list">
+        <a href="fpo-owner-app/01-dashboard.html" class="screen-link">
+          <div class="screen-num fpo-num">1</div>
+          <div><div class="screen-name">FPO Dashboard</div><div class="screen-desc">Summary KPIs + FPO leaderboard + harvest ready count</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="fpo-owner-app/02-unimart.html" class="screen-link">
+          <div class="screen-num fpo-num">2</div>
+          <div><div class="screen-name">UNIMART Store</div><div class="screen-desc">Product catalog + stock levels + farmer purchase history</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="fpo-owner-app/03-harvest.html" class="screen-link">
+          <div class="screen-num fpo-num">3</div>
+          <div><div class="screen-name">Harvest Aggregation</div><div class="screen-desc">Moisture check + payment status + season close + premium prices</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+      </div>
+
+      <div style="padding:0 20px 20px;">
+        <div class="annotation" style="border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.1);">
+          <span>🏆</span>
+          <span><strong>Season End:</strong> Top 5 farmers in each FPO win premium harvest prices (₹500/qtl for rank #1). FPO Owner confirms via this screen.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="app-card admin-card">
+      <div class="app-card-header">
+        <div class="app-card-icon" style="background:rgba(255,255,255,.1);">📊</div>
+        <div class="app-card-info">
+          <div class="app-card-name">UPL Admin Dashboard</div>
+          <div class="app-card-users">47,823 farmers · 234 FPOs · All India</div>
+          <span class="app-card-platform">Web + Mobile</span>
+        </div>
+      </div>
+      <div class="screens-list">
+        <a href="admin-dashboard/01-web-overview.html" class="screen-link">
+          <div class="screen-num admin-num">1</div>
+          <div><div class="screen-name">Web Overview</div><div class="screen-desc">KPI cards + India map + FPO leaderboard table + compliance charts</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="admin-dashboard/02-farmer-drilldown.html" class="screen-link">
+          <div class="screen-num admin-num">2</div>
+          <div><div class="screen-name">Farmer Drill-Down</div><div class="screen-desc">FPO → Farmer → 10-step activity log + product scan history</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+        <a href="admin-dashboard/03-mobile-admin.html" class="screen-link">
+          <div class="screen-num admin-num">3</div>
+          <div><div class="screen-name">Mobile Admin</div><div class="screen-desc">Mobile KPIs + critical alerts + FPO leaderboard</div></div>
+          <span class="screen-link-arrow">→</span>
+        </a>
+      </div>
+
+      <div style="padding:0 20px 20px;">
+        <div class="annotation" style="border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08);">
+          <span>🔍</span>
+          <span><strong>CTO View:</strong> Click Web Overview for the full dashboard. The India map shows 47K+ farmers color-coded by progress status in real-time.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Design specs callout -->
+  <div style="background:rgba(27,107,47,.15);border:1.5px solid rgba(27,107,47,.4);border-radius:16px;padding:24px;max-width:900px;margin:0 auto;">
+    <div style="font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff;margin-bottom:16px;">🎨 Design System Specs</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Typography</div>
+        <div style="font-size:13px;color:#fff;">Poppins (headings)<br>Inter (body)<br>Hindi-compatible</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Colors</div>
+        <div style="display:flex;gap:6px;margin-bottom:4px;">
+          <div style="width:20px;height:20px;background:#1B6B2F;border-radius:4px;" title="Deep Green"></div>
+          <div style="width:20px;height:20px;background:#F5C518;border-radius:4px;" title="Corn Yellow"></div>
+          <div style="width:20px;height:20px;background:#FF6B35;border-radius:4px;" title="Celebration Orange"></div>
+          <div style="width:20px;height:20px;background:#3B82F6;border-radius:4px;" title="Partner Blue"></div>
+          <div style="width:20px;height:20px;background:#92400E;border-radius:4px;" title="FPO Brown"></div>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">Green · Yellow · Orange · Blue · Brown</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Layout</div>
+        <div style="font-size:13px;color:#fff;">Mobile: 375px<br>Admin web: 1440px+<br>8pt spacing grid</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Animations</div>
+        <div style="font-size:13px;color:#fff;">Confetti bursts<br>Progress ring fills<br>Flying coin/corn icons</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">🌽 Nurture.Farm · Design Prototype</div>
+  <div class="footer-info">4 user roles · 19 screens · Kharif 2025 season flow · Built for CTO presentation</div>
+  <div style="font-size:12px;color:rgba(255,255,255,.3);">Designed by AI Agent · FigmaDesign Project</div>
+</footer>
+
+</body>
+</html>

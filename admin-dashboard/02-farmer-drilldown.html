@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPL Admin — Farmer Drill-Down | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { margin:0; background:var(--bg); }
+.breadcrumb { display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-sub);margin-bottom:20px; }
+.breadcrumb a { color:var(--primary);font-weight:500;text-decoration:none; }
+.breadcrumb span { color:var(--text-sub); }
+.step-row { display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border); }
+.step-row:last-child { border-bottom:none; }
+</style>
+</head>
+<body>
+<div class="web-layout">
+  <!-- Sidebar (same as overview) -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div style="width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;">🌽</div>
+      Nurture.Farm
+    </div>
+    <div style="flex:1;">
+      <a href="01-web-overview.html" style="text-decoration:none;"><div class="sidebar-item">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+        Overview
+      </div></a>
+      <div class="sidebar-item">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" stroke="currentColor" stroke-width="2"/></svg>
+        Farmer Map
+      </div>
+      <div class="sidebar-item active">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2"/></svg>
+        Farmer Drill-down
+      </div>
+      <div class="sidebar-item">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/></svg>
+        FPO Rankings
+      </div>
+      <div class="sidebar-item">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Product Compliance
+      </div>
+      <div class="sidebar-item">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Alerts
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="01-web-overview.html">Dashboard</a>
+      <span>›</span>
+      <a href="#">Vidarbha Agri FPO</a>
+      <span>›</span>
+      <span style="color:var(--text-main);font-weight:600;">Rajesh Sharma</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:340px 1fr;gap:24px;">
+      <!-- Left: FPO → Farmer selector -->
+      <div>
+        <!-- FPO selector -->
+        <div style="background:#fff;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px;">
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:12px;">Select FPO</div>
+          <select style="width:100%;border:1.5px solid var(--border);border-radius:var(--r-md);padding:10px 12px;font-size:14px;background:#fff;color:var(--text-main);font-family:var(--font-body);margin-bottom:12px;">
+            <option selected>Vidarbha Agri FPO (87 farmers)</option>
+            <option>Krishna Agri FPO (120 farmers)</option>
+            <option>Marathwada Seeds FPO (65 farmers)</option>
+          </select>
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:10px;">Farmers</div>
+          <div style="border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;">
+            <div style="padding:8px 12px;background:var(--slate-50);display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input style="border:none;background:none;font-size:13px;color:var(--text-main);outline:none;width:100%;" placeholder="Search farmers..." value="">
+            </div>
+            <!-- Farmer list -->
+            <div style="background:var(--green-50);border-left:3px solid var(--primary);padding:10px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;">
+              <div class="avatar avatar-sm" style="background:var(--green-200);color:var(--green-800);">RS</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Rajesh Sharma</div><div style="font-size:11px;color:var(--text-sub);">Level 4 · 340 pts · On Track</div></div>
+            </div>
+            <div style="padding:10px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;border-top:1px solid var(--border);">
+              <div class="avatar avatar-sm">MP</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Mohan Patil</div><div style="font-size:11px;color:var(--text-sub);">Level 3 · 210 pts · Delayed</div></div>
+              <span class="chip chip-yellow" style="font-size:10px;">Delayed</span>
+            </div>
+            <div style="padding:10px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;border-top:1px solid var(--border);">
+              <div class="avatar avatar-sm" style="background:var(--red-100);color:var(--red-500);">VK</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Vijay Korde</div><div style="font-size:11px;color:var(--text-sub);">Level 2 · 85 pts · Stuck</div></div>
+              <span class="chip chip-red" style="font-size:10px;">Stuck</span>
+            </div>
+            <div style="padding:10px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;border-top:1px solid var(--border);">
+              <div class="avatar avatar-sm" style="background:var(--green-100);color:var(--green-800);">SK</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;">Sunil Khedkar</div><div style="font-size:11px;color:var(--text-sub);">Level 4 · 498 pts · On Track</div></div>
+            </div>
+            <div style="padding:8px 12px;text-align:center;font-size:12px;color:var(--text-sub);border-top:1px solid var(--border);">83 more farmers...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Farmer detail -->
+      <div>
+        <!-- Farmer header -->
+        <div style="background:#fff;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div class="avatar avatar-lg" style="background:var(--green-200);color:var(--green-800);font-weight:800;">RS</div>
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+                <div style="font-family:var(--font-head);font-size:20px;font-weight:800;">Rajesh Sharma</div>
+                <span class="chip chip-green">On Track</span>
+                <span class="chip chip-yellow" style="font-size:11px;">FPO Rank #12</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;">Akola Village · Vidarbha Agri FPO · Farm #KA-1234 · 2.3 acres</div>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+                <div style="text-align:center;padding:8px;background:var(--green-50);border-radius:8px;">
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--primary);">340</div>
+                  <div style="font-size:10px;color:var(--text-sub);">Season Score</div>
+                </div>
+                <div style="text-align:center;padding:8px;background:var(--yellow-100);border-radius:8px;">
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--yellow-600);">4/10</div>
+                  <div style="font-size:10px;color:var(--text-sub);">Levels Done</div>
+                </div>
+                <div style="text-align:center;padding:8px;background:var(--green-50);border-radius:8px;">
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--primary);">89%</div>
+                  <div style="font-size:10px;color:var(--text-sub);">QR Compliance</div>
+                </div>
+                <div style="text-align:center;padding:8px;background:var(--slate-100);border-radius:8px;">
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--text-main);">32 Qtl</div>
+                  <div style="font-size:10px;color:var(--text-sub);">Exp. Harvest</div>
+                </div>
+                <div style="text-align:center;padding:8px;background:var(--orange-100);border-radius:8px;">
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--orange-500);">7🔥</div>
+                  <div style="font-size:10px;color:var(--text-sub);">Day Streak</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-step activity log -->
+        <div style="background:#fff;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px;">
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:16px;">Complete Activity Log</div>
+          <div>
+            <div class="step-row">
+              <div style="width:32px;height:32px;background:var(--green-800);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">1. Land Preparation</div>
+                <div style="font-size:12px;color:var(--text-sub);">Apr 1 · Photo uploaded · FO: Suresh B. approved</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">+20 pts</div>
+                <span class="chip chip-green" style="font-size:10px;">Complete</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <div style="width:32px;height:32px;background:var(--green-800);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">2. Manure Application</div>
+                <div style="font-size:12px;color:var(--text-sub);">Apr 5 · Yes/No + Photo · FO approved</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">+10 pts</div>
+                <span class="chip chip-green" style="font-size:10px;">Complete</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <div style="width:32px;height:32px;background:var(--green-800);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;">3. Sowing Day</div>
+                <div style="font-size:12px;color:var(--text-sub);">Apr 15 · QR scan DKC 9144 ✓ · Spacing photo ✓ · Copio QR ✓</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">+65 pts</div>
+                <span class="chip chip-green" style="font-size:10px;">All Tasks ✓</span>
+              </div>
+            </div>
+            <div class="step-row" style="background:var(--yellow-100);border-radius:8px;padding:10px 8px;">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333;font-size:13px;font-weight:700;flex-shrink:0;">4</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text-main);">4. Basal Fertilizer <span style="color:var(--orange-500);font-size:11px;">(In Progress)</span></div>
+                <div style="font-size:12px;color:var(--slate-700);">Apr 18 · Weed check ✓ · Field photos ✓ · QR scan Karobiz ⏳</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">+25/65 pts</div>
+                <span class="chip chip-yellow" style="font-size:10px;">2 Pending</span>
+              </div>
+            </div>
+            <div class="step-row" style="opacity:.5;">
+              <div style="width:32px;height:32px;background:var(--slate-200);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--slate-400);font-size:13px;font-weight:700;flex-shrink:0;">5</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--slate-400);">5. Early Crop Stage</div><div style="font-size:12px;color:var(--text-sub);">Unlocks May 5 (Day 20)</div></div>
+            </div>
+            <div class="step-row" style="opacity:.4;">
+              <div style="width:32px;height:32px;background:var(--slate-200);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--slate-400);font-size:13px;font-weight:700;flex-shrink:0;">6-10</div>
+              <div style="flex:1;"><div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--slate-400);">Levels 6-10</div><div style="font-size:12px;color:var(--text-sub);">Herbicide → Insecticide → PGR → Grain Fill → Harvest</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product scan history -->
+        <div style="background:#fff;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-sm);">
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:12px;">Product Authentication History</div>
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Scan Date</th><th>Level</th><th>Status</th><th>Points</th></tr></thead>
+            <tbody>
+              <tr><td><span style="font-weight:600;">UPL DKC 9144</span></td><td>Apr 15, 9:23am</td><td>Sowing Day</td><td><span class="chip chip-green" style="font-size:11px;">✓ Authentic</span></td><td style="font-weight:700;color:var(--primary);">+20 pts</td></tr>
+              <tr><td><span style="font-weight:600;">UPL Copio</span></td><td>Apr 15, 10:45am</td><td>Sowing Day</td><td><span class="chip chip-green" style="font-size:11px;">✓ Authentic</span></td><td style="font-weight:700;color:var(--primary);">+20 pts</td></tr>
+              <tr><td><span style="font-weight:600;">UPL Karobiz</span></td><td>Apr 18 — ⏳</td><td>Basal Fert.</td><td><span class="chip chip-yellow" style="font-size:11px;">Pending</span></td><td style="color:var(--text-sub);">+20 pending</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:16px;font-family:var(--font-head);background:var(--bg);border-top:1px solid var(--border);">
+  <a href="01-web-overview.html" style="color:var(--primary);font-weight:600;">← Web Overview</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="03-mobile-admin.html" style="color:var(--primary);font-weight:600;">Next: Mobile Admin →</a>
+</div>
+</body>
+</html>

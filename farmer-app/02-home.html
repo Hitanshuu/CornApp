@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Home | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.home-screen { background:#fff; min-height:812px; position:relative; overflow:hidden; }
+/* Header */
+.home-header { background:linear-gradient(135deg,#1B6B2F 0%,#2E9944 100%); padding:16px 20px 24px; color:#fff; }
+.header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.farmer-info { display:flex; align-items:center; gap:12px; }
+.farmer-avatar { width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.4); }
+.farmer-name { font-family:var(--font-head);font-size:15px;font-weight:700; }
+.farmer-sub { font-size:12px;opacity:.75; }
+.season-badge { background:rgba(255,255,255,.2);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.3); }
+.notif-btn { position:relative;width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center; }
+/* Progress Rings */
+.goals-row { display:flex; gap:12px; }
+.goal-ring-card { flex:1;background:rgba(255,255,255,.12);border-radius:16px;padding:14px 10px;text-align:center;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2); }
+.goal-type-label { font-size:11px;opacity:.8;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px; }
+.ring-wrap { display:flex;align-items:center;justify-content:center;position:relative; }
+.ring-center { position:absolute;text-align:center; }
+.ring-center .val { font-family:var(--font-head);font-size:14px;font-weight:800;color:#fff;line-height:1; }
+.ring-center .total { font-size:10px;opacity:.7; }
+.goal-progress-text { font-size:10px;opacity:.7;margin-top:6px; }
+/* Level Map */
+.level-map-section { padding:20px 20px 12px; }
+.section-title { font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text-main);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between; }
+.level-map-scroll { display:flex;gap:0;overflow-x:auto;padding-bottom:8px; }
+.level-map-scroll::-webkit-scrollbar { display:none; }
+.level-node { display:flex;flex-direction:column;align-items:center;min-width:68px;position:relative; }
+.level-node:not(:last-child)::after { content:'';position:absolute;top:18px;right:-16px;width:32px;height:2px;background:var(--border);z-index:0; }
+.level-node.done-node:not(:last-child)::after { background:var(--green-600); }
+.level-circle { width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:12px;font-weight:700;position:relative;z-index:1;transition:all .3s ease; }
+.level-circle.done { background:var(--green-800);color:#fff; }
+.level-circle.active { background:var(--accent);color:var(--slate-900);box-shadow:0 0 0 6px var(--yellow-100);animation:glow 2s ease-in-out infinite; }
+.level-circle.locked { background:var(--slate-200);color:var(--slate-400); }
+.level-name { font-size:9px;color:var(--text-sub);text-align:center;margin-top:6px;font-weight:500;line-height:1.2;max-width:60px; }
+.level-name.active-name { color:var(--primary);font-weight:700; }
+/* Active Level Card */
+.active-card { margin:0 16px;background:linear-gradient(135deg,#E8F5EB,#F2FAF3);border-radius:20px;border:2px solid var(--green-200);padding:16px; }
+.active-card-header { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
+.active-card-icon { width:44px;height:44px;background:var(--primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px; }
+.active-card-info { flex:1; }
+.active-card-title { font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text-main); }
+.active-card-sub { font-size:12px;color:var(--text-sub);margin-top:2px; }
+.tasks-row { display:flex;align-items:center;gap:8px; }
+.task-done-dot { width:8px;height:8px;border-radius:50%;background:var(--green-600); }
+.task-pending-dot { width:8px;height:8px;border-radius:50%;background:var(--border);border:2px solid var(--slate-300); }
+/* Quick Stats */
+.quick-stats { margin:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+.stat-card { background:var(--white);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);border:1.5px solid var(--border); }
+.stat-val { font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--primary); }
+.stat-label { font-size:11px;color:var(--text-sub);margin-top:2px; }
+/* Bottom Nav */
+.bottom-nav svg path { fill:currentColor; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Home Screen</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="home-screen">
+        <!-- Status Bar -->
+        <div class="status-bar" style="background:transparent;position:absolute;top:0;left:0;right:0;color:#fff;z-index:10;padding:0 20px;height:40px;">
+          <span>9:41</span><span>●●● 📶 🔋</span>
+        </div>
+
+        <!-- Header -->
+        <div class="home-header" style="padding-top:44px;">
+          <div class="header-top">
+            <div class="farmer-info">
+              <div class="farmer-avatar">RS</div>
+              <div>
+                <div class="farmer-name">Rajesh Sharma</div>
+                <div class="farmer-sub">Vidarbha FPO · Akola</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="season-badge">Kharif '25</div>
+              <div class="notif-btn">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <div class="badge">3</div>
+              </div>
+            </div>
+          </div>
+          <!-- Goals -->
+          <div class="goals-row">
+            <div class="goal-ring-card">
+              <div class="goal-type-label">🌽 Quantity Goal</div>
+              <div class="ring-wrap">
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/>
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="141" stroke-linecap="round" transform="rotate(-90 35 35)" style="transition:stroke-dashoffset 1s ease"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="val">12</div>
+                  <div class="total">/ 50 Qtl</div>
+                </div>
+              </div>
+              <div class="goal-progress-text">24% complete</div>
+            </div>
+            <div class="goal-ring-card">
+              <div class="goal-type-label">💰 Money Goal</div>
+              <div class="ring-wrap">
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/>
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="#F5C518" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="141" stroke-linecap="round" transform="rotate(-90 35 35)"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="val" style="font-size:11px;">₹28K</div>
+                  <div class="total">/ ₹1.2L</div>
+                </div>
+              </div>
+              <div class="goal-progress-text">23% earned</div>
+            </div>
+            <div class="goal-ring-card">
+              <div class="goal-type-label">⭐ Season Score</div>
+              <div class="ring-wrap">
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/>
+                  <circle cx="35" cy="35" r="28" fill="none" stroke="#FF6B35" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="106" stroke-linecap="round" transform="rotate(-90 35 35)"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="val">340</div>
+                  <div class="total">pts</div>
+                </div>
+              </div>
+              <div class="goal-progress-text">Rank #12 FPO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding-bottom:80px;">
+          <!-- Level Map -->
+          <div class="level-map-section">
+            <div class="section-title">
+              <span>Growing Journey</span>
+              <span style="font-size:12px;color:var(--text-sub);font-weight:500;">3/10 levels</span>
+            </div>
+            <div class="level-map-scroll">
+              <div class="level-node done-node"><div class="level-circle done">✓</div><div class="level-name">Land Prep</div></div>
+              <div class="level-node done-node"><div class="level-circle done">✓</div><div class="level-name">Manure</div></div>
+              <div class="level-node done-node"><div class="level-circle done">✓</div><div class="level-name">Sowing</div></div>
+              <div class="level-node"><div class="level-circle active">4</div><div class="level-name active-name">Basal Fert.</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Early Crop</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Herbicide</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Insect. 1</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Insect.+PGR</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Grain Fill</div></div>
+              <div class="level-node"><div class="level-circle locked">🔒</div><div class="level-name">Harvest</div></div>
+            </div>
+          </div>
+
+          <!-- Active Level Card -->
+          <a href="03-level-detail.html" style="display:block;margin:0 16px;text-decoration:none;">
+            <div class="active-card">
+              <div class="active-card-header">
+                <div class="active-card-icon">🌿</div>
+                <div class="active-card-info">
+                  <div class="active-card-title">Level 4 — Basal Fertilizer</div>
+                  <div class="active-card-sub">Day 3 · Due in 2 days</div>
+                </div>
+                <div style="background:var(--orange-100);color:var(--orange-500);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;">2 tasks left</div>
+              </div>
+              <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;">Complete these activities to earn points</div>
+              <div class="tasks-row">
+                <div class="task-done-dot"></div>
+                <div class="task-done-dot"></div>
+                <div class="task-pending-dot"></div>
+                <div class="task-pending-dot"></div>
+                <div style="font-size:12px;color:var(--text-sub);margin-left:4px;">2 of 4 complete</div>
+              </div>
+              <div class="progress-bar-track" style="margin-top:10px;height:6px;"><div class="progress-bar-fill green" style="width:50%"></div></div>
+              <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="chip chip-green">+20 Qty pts</span>
+                <span class="chip chip-yellow">+₹800 pending</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quick Stats -->
+          <div class="quick-stats">
+            <div class="stat-card">
+              <div style="font-size:20px;margin-bottom:4px;">🏆</div>
+              <div class="stat-val">#12</div>
+              <div class="stat-label">FPO Rank this season</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:20px;margin-bottom:4px;">🔥</div>
+              <div class="stat-val">7</div>
+              <div class="stat-label">Day activity streak</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:20px;margin-bottom:4px;">⭐</div>
+              <div class="stat-val">340</div>
+              <div class="stat-label">Season score</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:20px;margin-bottom:4px;">🎖️</div>
+              <div class="stat-val">4</div>
+              <div class="stat-label">Badges earned</div>
+            </div>
+          </div>
+
+          <!-- Motivator Banner -->
+          <div style="margin:0 16px;background:linear-gradient(135deg,#FEF9E7,#FFF8D6);border-radius:16px;padding:14px;border:1.5px solid var(--yellow-400);display:flex;gap:12px;align-items:center;">
+            <div style="font-size:28px;">🎯</div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--yellow-600);">120 pts behind Rank #5!</div>
+              <div style="font-size:12px;color:var(--text-sub);margin-top:2px;">Complete Level 4 to close the gap and win premium harvest price</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <a href="02-home.html" class="nav-item active">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="03-level-detail.html" class="nav-item">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>My Farm</span>
+          </a>
+          <a href="09-leaderboard.html" class="nav-item">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Leaderboard</span>
+          </a>
+          <a href="10-profile.html" class="nav-item">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="../index.html" style="color:var(--primary);font-weight:600;">← Back to Index</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="03-level-detail.html" style="color:var(--primary);font-weight:600;">Next: Level Detail →</a>
+</div>
+</body>
+</html>

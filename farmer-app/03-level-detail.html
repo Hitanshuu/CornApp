@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Level Detail | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB 0%,#FEF9E7 100%); }
+.lvl-screen { background:#fff; min-height:812px; position:relative; }
+.lvl-header { background:linear-gradient(135deg,#1B6B2F,#2E9944); padding:44px 20px 24px; color:#fff; }
+.back-btn { display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;opacity:.85;margin-bottom:16px;background:none;border:none;color:#fff;cursor:pointer; }
+.lvl-badge { display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;margin-bottom:10px; }
+.lvl-title { font-family:var(--font-head);font-size:24px;font-weight:800;margin-bottom:4px; }
+.lvl-sub { font-size:13px;opacity:.8; }
+.lvl-progress-row { display:flex;align-items:center;gap:12px;margin-top:16px; }
+.lvl-progress-bar { flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden; }
+.lvl-progress-fill { height:100%;background:#fff;border-radius:4px;width:50%; }
+.task-list { padding:16px; }
+.task-card { border-radius:16px;padding:16px;margin-bottom:12px;border:1.5px solid var(--border);background:#fff;display:flex;align-items:flex-start;gap:12px;position:relative;overflow:hidden;transition:all .2s ease; }
+.task-card:hover { transform:translateY(-1px);box-shadow:var(--shadow-md); }
+.task-card.task-done { background:var(--green-50);border-color:var(--green-200); }
+.task-card.task-active { background:#fff;border-color:var(--accent);box-shadow:0 0 0 2px rgba(245,197,24,.3); }
+.task-card.task-locked { background:var(--slate-50);opacity:.6; }
+.task-icon-wrap { width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0; }
+.task-icon-wrap.done { background:var(--green-100); }
+.task-icon-wrap.active { background:var(--yellow-100); }
+.task-icon-wrap.locked { background:var(--slate-100); }
+.task-info { flex:1; }
+.task-name { font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text-main); }
+.task-desc { font-size:12px;color:var(--text-sub);margin-top:3px;line-height:1.4; }
+.task-pts-row { display:flex;gap:6px;margin-top:8px;flex-wrap:wrap; }
+.task-status { position:absolute;top:12px;right:12px; }
+.points-earned { position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-600),var(--yellow-400));border-radius:0 0 16px 16px; }
+.total-pts-card { margin:0 16px 16px;background:linear-gradient(135deg,#E8F5EB,#FEF9E7);border-radius:16px;padding:16px;border:1.5px solid var(--green-200); }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:var(--primary);margin-bottom:12px;">Level 4 — Basal Fertilizer</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="lvl-screen">
+        <div class="lvl-header">
+          <a href="02-home.html"><button class="back-btn">← Home</button></a>
+          <div class="lvl-badge">🌿 Level 4 · Day 3</div>
+          <div class="lvl-title">Basal Fertilizer Stage</div>
+          <div class="lvl-sub">Complete activities to earn points &amp; unlock next level</div>
+          <div class="lvl-progress-row">
+            <div class="lvl-progress-bar"><div class="lvl-progress-fill"></div></div>
+            <span style="font-size:13px;font-weight:700;opacity:.9;">2/4 done</span>
+          </div>
+        </div>
+
+        <div class="screen-content" style="padding-bottom:32px;">
+          <!-- Total Points Available -->
+          <div class="total-pts-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11px;color:var(--text-sub);text-transform:uppercase;letter-spacing:.6px;font-weight:600;">Points Available This Level</div>
+                <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--primary);margin-top:2px;">+65 Qty · +₹2,400</div>
+              </div>
+              <div style="font-size:28px;">🎯</div>
+            </div>
+          </div>
+
+          <div class="task-list">
+
+            <!-- Task 1: Done -->
+            <div class="task-card task-done">
+              <div class="task-icon-wrap done">🌾</div>
+              <div class="task-info">
+                <div class="task-name">Weed Check</div>
+                <div class="task-desc">Checked field for weeds and answered field health question</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-green">+10 Qty pts ✓</span>
+                  <span class="chip chip-green">+₹400 earned ✓</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div style="width:24px;height:24px;background:var(--green-800);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="points-earned"></div>
+            </div>
+
+            <!-- Task 2: Done -->
+            <div class="task-card task-done">
+              <div class="task-icon-wrap done">📷</div>
+              <div class="task-info">
+                <div class="task-name">Field Photos</div>
+                <div class="task-desc">Uploaded 3 photos for FO verification — Approved ✓</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-green">+15 Qty pts ✓</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div style="width:24px;height:24px;background:var(--green-800);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="points-earned"></div>
+            </div>
+
+            <!-- Task 3: Active -->
+            <a href="04-qr-scan.html" style="text-decoration:none;">
+              <div class="task-card task-active">
+                <div class="task-icon-wrap active">📲</div>
+                <div class="task-info">
+                  <div class="task-name">Scan UPL Weed Product</div>
+                  <div class="task-desc">Scan QR code on your UPL herbicide product for verification</div>
+                  <div class="task-pts-row">
+                    <span class="chip chip-yellow">+20 Qty pts</span>
+                    <span class="chip chip-yellow">+₹1,000</span>
+                  </div>
+                </div>
+                <div class="task-status">
+                  <div style="width:24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                    <svg width="10" height="10" fill="none" viewBox="0 0 10 10"><path d="M4 2l3 3-3 3" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Task 4: Locked -->
+            <div class="task-card task-locked">
+              <div class="task-icon-wrap locked">🔒</div>
+              <div class="task-info">
+                <div class="task-name">Application Confirmation</div>
+                <div class="task-desc">Upload photo after applying the herbicide treatment</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-grey">+20 Qty pts</span>
+                  <span class="chip chip-grey">+₹1,000</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div style="width:24px;height:24px;background:var(--slate-200);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/><path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FO Note -->
+          <div style="margin:0 16px;background:var(--blue-100);border-radius:12px;padding:14px;border:1px solid #BFDBFE;">
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <div style="font-size:20px;">👨‍🌾</div>
+              <div>
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#1D4ED8;">Field Officer Note</div>
+                <div style="font-size:12px;color:#1E40AF;margin-top:3px;">Suresh FO visited on Apr 22. Photos approved. Continue with weed product scanning today.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="padding:16px;">
+            <a href="04-qr-scan.html"><button class="btn btn-primary btn-full">Start QR Scan Activity →</button></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="02-home.html" style="color:var(--primary);font-weight:600;">← Home</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="04-qr-scan.html" style="color:var(--primary);font-weight:600;">Next: QR Scan →</a>
+</div>
+</body>
+</html>
