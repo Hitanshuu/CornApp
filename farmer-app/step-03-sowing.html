@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 3 — Sowing Day | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #E8F5EB, #FEF9E7);
+}
+
+/* ── Screen Wrapper ── */
+.step-screen {
+  background: #fff;
+  min-height: 812px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.step-header {
+  background: linear-gradient(135deg, #1B6B2F, #2E9944);
+  padding: 44px 20px 24px;
+  color: #fff;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: .85;
+  margin-bottom: 14px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,.3);
+}
+.step-title {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.step-sub {
+  font-size: 13px;
+  opacity: .8;
+  margin-bottom: 14px;
+}
+.step-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.step-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,.25);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.step-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 4px;
+}
+.step-progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: .9;
+  white-space: nowrap;
+}
+
+/* ── Points Summary Card ── */
+.pts-summary-card {
+  margin: 16px 16px 0;
+  background: linear-gradient(135deg, #E8F5EB, #FEF9E7);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid #B8E6C1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pts-summary-main {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: #1B6B2F;
+}
+.pts-summary-label {
+  font-size: 11px;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ── Important Note Banner ── */
+.important-note {
+  margin: 12px 16px 0;
+  background: #FFF0EA;
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 2px solid #FF6B35;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.important-note-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.important-note-title {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF6B35;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 4px;
+}
+.important-note-body {
+  font-size: 12px;
+  color: #7C3A1E;
+  line-height: 1.45;
+}
+
+/* ── Task Cards ── */
+.task-list {
+  padding: 12px 16px;
+}
+.task-card {
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all .2s ease;
+}
+.task-card.task-done {
+  background: #E8F5EB;
+  border-left: 3px solid #1B6B2F;
+}
+.task-card.task-active {
+  background: #fff;
+  border: 2px solid #F5C518;
+  box-shadow: 0 0 0 3px rgba(245,197,24,.2);
+}
+.task-card.task-locked {
+  background: #F8FAFC;
+  opacity: .6;
+  border: 1.5px solid #E2E8F0;
+}
+.task-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.task-icon-wrap.done  { background: #E8F5EB; }
+.task-icon-wrap.active { background: #FEF9E7; }
+.task-icon-wrap.locked { background: #F1F5F9; }
+.task-info { flex: 1; min-width: 0; }
+.task-name {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+}
+.task-desc {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.task-pts-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.task-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  flex-shrink: 0;
+}
+.status-check {
+  width: 24px;
+  height: 24px;
+  background: #1B6B2F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-arrow {
+  width: 24px;
+  height: 24px;
+  background: #F5C518;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-lock {
+  width: 24px;
+  height: 24px;
+  background: #E2E8F0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.points-earned-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2E9944, #F5C518);
+  border-radius: 0 0 16px 16px;
+}
+
+/* ── UNIMART Buy Banner ── */
+.unimart-banner {
+  margin: 0 16px 14px;
+  background: linear-gradient(135deg, #FEF9E7, #FFF8D6);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid #F5C518;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.unimart-banner-icon { font-size: 26px; flex-shrink: 0; }
+.unimart-banner-text { flex: 1; }
+.unimart-banner-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 2px;
+}
+.unimart-banner-sub {
+  font-size: 11px;
+  color: #64748B;
+}
+.buy-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1B6B2F;
+  color: #fff;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Partner Note ── */
+.partner-note {
+  margin: 4px 16px 16px;
+  background: #EFF6FF;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #BFDBFE;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.partner-note-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.partner-note-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1D4ED8;
+  margin-bottom: 3px;
+}
+.partner-note-body {
+  font-size: 12px;
+  color: #1E40AF;
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+
+<p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1B6B2F;margin-bottom:12px;">Step 3 — Sowing Day</p>
+
+<div class="phone-frame">
+  <div class="phone-notch"></div>
+  <div class="phone-screen">
+    <div class="step-screen">
+
+      <!-- ── Header ── -->
+      <div class="step-header">
+        <a href="step-02-land-prep.html"><button class="back-btn">← Home</button></a>
+        <div class="step-badge">🌽 Step 3 · Day 0 DAS</div>
+        <div class="step-title">Sowing Day</div>
+        <div class="step-sub">Plant your Advanta corn seeds</div>
+        <div class="step-progress-row">
+          <div class="step-progress-bar">
+            <!-- 2 of 7 = ~28.5% -->
+            <div class="step-progress-fill" style="width:28.5%"></div>
+          </div>
+          <span class="step-progress-label">2/7 done</span>
+        </div>
+      </div>
+
+      <!-- ── Scrollable Content ── -->
+      <div class="screen-content" style="padding-bottom:90px;">
+
+        <!-- Points Summary -->
+        <div class="pts-summary-card">
+          <div>
+            <div class="pts-summary-label">Points Available This Step</div>
+            <div class="pts-summary-main">+85 Qty · +₹3,500</div>
+          </div>
+          <div style="font-size:28px;">🎯</div>
+        </div>
+
+        <!-- ── Important Note (orange border) ── -->
+        <div class="important-note">
+          <div class="important-note-icon">📌</div>
+          <div>
+            <div class="important-note-title">Partner Visit Required</div>
+            <div class="important-note-body">Your FO will visit ALL farms on Sowing Day to confirm correct seed spacing. Make sure you have the cardboard template from your Advanta seed pack.</div>
+          </div>
+        </div>
+
+        <div class="task-list">
+
+          <!-- ── Task 1: DONE — Sowing Date ── -->
+          <div class="task-card task-done">
+            <div class="task-icon-wrap done">📅</div>
+            <div class="task-info">
+              <div class="task-name">Sowing Date</div>
+              <div class="task-desc">Recorded: April 28, 2025</div>
+              <div class="task-pts-row">
+                <span class="chip chip-green">+5 Qty pts ✓</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-check">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="points-earned-bar"></div>
+          </div>
+
+          <!-- ── Task 2: DONE — Sowing Method ── -->
+          <div class="task-card task-done">
+            <div class="task-icon-wrap done">🚜</div>
+            <div class="task-info">
+              <div class="task-name">Sowing Method</div>
+              <div class="task-desc">Selected: Mechanical sowing (tractor)</div>
+              <div class="task-pts-row">
+                <span class="chip chip-green">+5 Qty pts ✓</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-check">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="points-earned-bar"></div>
+          </div>
+
+          <!-- ── Task 3: ACTIVE — Basal Dosage Applied? ── -->
+          <a href="06-yes-no.html" style="text-decoration:none;display:block;">
+            <div class="task-card task-active">
+              <div class="task-icon-wrap active">📲</div>
+              <div class="task-info">
+                <div class="task-name">Basal Dosage Applied?</div>
+                <div class="task-desc">Did you apply DAP + Urea as basal dose?</div>
+                <div style="margin-top:9px;background:#FEF9E7;border-radius:8px;padding:8px 10px;border-left:3px solid #F5C518;">
+                  <div style="font-size:11px;font-weight:700;color:#D4A016;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;">If YES</div>
+                  <div style="font-size:12px;color:#64748B;">Enter qty of DAP &amp; Urea applied</div>
+                </div>
+                <div class="task-pts-row" style="margin-top:10px;">
+                  <span class="chip chip-yellow">+10 Qty pts</span>
+                  <span class="chip chip-yellow">+₹500</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div class="status-arrow">
+                  <svg width="10" height="10" fill="none" viewBox="0 0 10 10">
+                    <path d="M4 2l3 3-3 3" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- ── Task 4: LOCKED — Irrigation Method ── -->
+          <div class="task-card task-locked">
+            <div class="task-icon-wrap locked">💧</div>
+            <div class="task-info">
+              <div class="task-name">Irrigation Method</div>
+              <div class="task-desc">Select: Drip irrigation or Flood irrigation</div>
+              <div class="task-pts-row">
+                <span class="chip chip-grey">+5 Qty pts</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-lock">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Task 5: LOCKED — Scan Advanta Seeds QR ── -->
+          <div class="task-card task-locked" style="flex-direction:column;gap:0;">
+            <div style="display:flex;align-items:flex-start;gap:12px;width:100%;">
+              <div class="task-icon-wrap locked">📲</div>
+              <div class="task-info">
+                <div class="task-name">Scan Advanta Seeds QR</div>
+                <div class="task-desc">Authenticate your UPL Advanta seed pack</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-grey">+25 Qty pts</span>
+                  <span class="chip chip-grey">+₹1,500</span>
+                </div>
+                <!-- Buy Advanta chip button -->
+                <div style="margin-top:10px;">
+                  <span class="chip" style="background:#FEF9E7;color:#D4A016;border:1.5px solid #F5C518;cursor:default;">🛒 Buy Advanta Seeds</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div class="status-lock">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                    <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                    <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /task-list — break before UNIMART banner -->
+
+        <!-- ── UNIMART Buy Banner (after QR scan card) ── -->
+        <div class="unimart-banner">
+          <div class="unimart-banner-icon">🛒</div>
+          <div class="unimart-banner-text">
+            <div class="unimart-banner-title">Don't have Advanta seeds?</div>
+            <div class="unimart-banner-sub">Buy directly from UNIMART</div>
+          </div>
+          <div class="buy-now-btn">Buy Now →</div>
+        </div>
+
+        <!-- Continue task list for tasks 6 & 7 -->
+        <div class="task-list" style="padding-top:0;">
+
+          <!-- ── Task 6: LOCKED — Enter Sowing Area ── -->
+          <div class="task-card task-locked">
+            <div class="task-icon-wrap locked">📐</div>
+            <div class="task-info">
+              <div class="task-name">Enter Sowing Area</div>
+              <div class="task-desc">How many acres sown with Advanta seeds?</div>
+              <div class="task-pts-row">
+                <span class="chip chip-grey">+5 Qty pts</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-lock">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Task 7: LOCKED — Spacing Photo ── -->
+          <div class="task-card task-locked">
+            <div class="task-icon-wrap locked">📷</div>
+            <div class="task-info">
+              <div class="task-name">Spacing Photo</div>
+              <div class="task-desc">Photo with cardboard template showing seed spacing</div>
+              <div class="task-pts-row">
+                <span class="chip chip-grey">+30 Qty pts</span>
+                <span class="chip chip-grey">+₹1,500</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-lock">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /task-list continued -->
+
+        <!-- ── Partner / FO Note ── -->
+        <div class="partner-note">
+          <div class="partner-note-icon">👨‍🌾</div>
+          <div>
+            <div class="partner-note-title">Field Officer Note</div>
+            <div class="partner-note-body">Field Officer Suresh will visit within 2 days to verify spacing photo. Keep the cardboard template ready.</div>
+          </div>
+        </div>
+
+        <!-- ── CTA ── -->
+        <div style="padding:0 16px 8px;">
+          <a href="06-yes-no.html">
+            <button class="btn btn-primary btn-full">Confirm Basal Dosage →</button>
+          </a>
+        </div>
+
+      </div><!-- /screen-content -->
+
+      <!-- ── Bottom Nav ── -->
+      <div class="bottom-nav">
+        <a href="02-home.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="03-level-detail.html" class="nav-item active">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>My Farm</span>
+        </a>
+        <a href="09-leaderboard.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Leaderboard</span>
+        </a>
+        <a href="10-profile.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Profile</span>
+        </a>
+      </div>
+
+    </div><!-- /step-screen -->
+  </div><!-- /phone-screen -->
+</div><!-- /phone-frame -->
+
+<!-- ── Page Navigation ── -->
+<div style="text-align:center;margin-top:28px;font-family:var(--font-head);">
+  <a href="step-02-land-prep.html" style="color:#1B6B2F;font-weight:600;">← Land Prep</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="step-04-germination.html" style="color:#1B6B2F;font-weight:600;">Next: Step 4 Germination →</a>
+</div>
+
+</body>
+</html>
