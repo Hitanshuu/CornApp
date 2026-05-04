@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 2 — Land Preparation | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #E8F5EB, #FEF9E7);
+}
+
+/* ── Screen Wrapper ── */
+.step-screen {
+  background: #fff;
+  min-height: 812px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.step-header {
+  background: linear-gradient(135deg, #1B6B2F, #2E9944);
+  padding: 44px 20px 24px;
+  color: #fff;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: .85;
+  margin-bottom: 14px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,.3);
+}
+.step-title {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.step-sub {
+  font-size: 13px;
+  opacity: .8;
+  margin-bottom: 14px;
+}
+.step-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.step-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,.25);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.step-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 4px;
+}
+.step-progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: .9;
+  white-space: nowrap;
+}
+
+/* ── Points Summary Card ── */
+.pts-summary-card {
+  margin: 16px 16px 0;
+  background: linear-gradient(135deg, #E8F5EB, #FEF9E7);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid #B8E6C1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pts-summary-main {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: #1B6B2F;
+}
+.pts-summary-label {
+  font-size: 11px;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ── Task Cards ── */
+.task-list {
+  padding: 12px 16px;
+}
+.task-card {
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all .2s ease;
+}
+.task-card.task-done {
+  background: #E8F5EB;
+  border-left: 3px solid #1B6B2F;
+}
+.task-card.task-active {
+  background: #fff;
+  border: 2px solid #F5C518;
+  box-shadow: 0 0 0 3px rgba(245,197,24,.2);
+}
+.task-card.task-locked {
+  background: #F8FAFC;
+  opacity: .6;
+  border: 1.5px solid #E2E8F0;
+}
+.task-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.task-icon-wrap.done  { background: #E8F5EB; }
+.task-icon-wrap.active { background: #FEF9E7; }
+.task-icon-wrap.locked { background: #F1F5F9; }
+.task-info { flex: 1; min-width: 0; }
+.task-name {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+}
+.task-desc {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.task-pts-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.task-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  flex-shrink: 0;
+}
+.status-check {
+  width: 24px;
+  height: 24px;
+  background: #1B6B2F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-arrow {
+  width: 24px;
+  height: 24px;
+  background: #F5C518;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-lock {
+  width: 24px;
+  height: 24px;
+  background: #E2E8F0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.points-earned-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2E9944, #F5C518);
+  border-radius: 0 0 16px 16px;
+}
+
+/* ── Method Toggle (inside done card) ── */
+.method-toggle-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.method-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: default;
+}
+.method-btn.selected {
+  background: #1B6B2F;
+  color: #fff;
+  border: 2px solid #1B6B2F;
+}
+.method-btn.unselected {
+  background: #fff;
+  color: #64748B;
+  border: 2px solid #E2E8F0;
+}
+
+/* ── Partner Note ── */
+.partner-note {
+  margin: 4px 16px 16px;
+  background: #EFF6FF;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #BFDBFE;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.partner-note-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.partner-note-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1D4ED8;
+  margin-bottom: 3px;
+}
+.partner-note-body {
+  font-size: 12px;
+  color: #1E40AF;
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+
+<p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1B6B2F;margin-bottom:12px;">Step 2 — Land Preparation</p>
+
+<div class="phone-frame">
+  <div class="phone-notch"></div>
+  <div class="phone-screen">
+    <div class="step-screen">
+
+      <!-- ── Header ── -->
+      <div class="step-header">
+        <a href="01-onboarding.html"><button class="back-btn">← Home</button></a>
+        <div class="step-badge">🌱 Step 2 · -15 to -20 DAS</div>
+        <div class="step-title">Land Preparation</div>
+        <div class="step-sub">Prepare your field for sowing</div>
+        <div class="step-progress-row">
+          <div class="step-progress-bar">
+            <div class="step-progress-fill" style="width:25%"></div>
+          </div>
+          <span class="step-progress-label">1/4 done</span>
+        </div>
+      </div>
+
+      <!-- ── Scrollable Content ── -->
+      <div class="screen-content" style="padding-bottom:90px;">
+
+        <!-- Points Summary -->
+        <div class="pts-summary-card">
+          <div>
+            <div class="pts-summary-label">Points Available This Step</div>
+            <div class="pts-summary-main">+35 Qty · +₹800</div>
+          </div>
+          <div style="font-size:28px;">🎯</div>
+        </div>
+
+        <div class="task-list">
+
+          <!-- ── Task 1: DONE — Method Selection ── -->
+          <div class="task-card task-done">
+            <div class="task-icon-wrap done">🚜</div>
+            <div class="task-info">
+              <div class="task-name">Method Selection</div>
+              <div class="task-desc">Selected: Rotavator used for tilling</div>
+              <!-- Method Toggle Buttons (visual, done state) -->
+              <div class="method-toggle-row">
+                <div class="method-btn selected">🚜 Rotavator</div>
+                <div class="method-btn unselected">👷 Manual</div>
+              </div>
+              <div class="task-pts-row" style="margin-top:10px;">
+                <span class="chip chip-green">+5 Qty pts ✓</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-check">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="points-earned-bar"></div>
+          </div>
+
+          <!-- ── Task 2: ACTIVE — Area Prepared ── -->
+          <a href="06-yes-no.html" style="text-decoration:none;display:block;">
+            <div class="task-card task-active">
+              <div class="task-icon-wrap active">📐</div>
+              <div class="task-info">
+                <div class="task-name">Area Prepared</div>
+                <div class="task-desc">Confirm % of your field area prepared for sowing</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-yellow">+10 Qty pts</span>
+                  <span class="chip chip-yellow">+₹300</span>
+                </div>
+                <div style="margin-top:10px;background:#FEF9E7;border-radius:8px;padding:8px 10px;border-left:3px solid #F5C518;">
+                  <div style="font-size:11px;font-weight:700;color:#D4A016;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.5px;">Tap to Confirm</div>
+                  <div style="font-size:12px;color:#64748B;margin-top:2px;">Answer yes/no — how much of your field is ready?</div>
+                </div>
+              </div>
+              <div class="task-status">
+                <div class="status-arrow">
+                  <svg width="10" height="10" fill="none" viewBox="0 0 10 10">
+                    <path d="M4 2l3 3-3 3" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- ── Task 3: LOCKED — Upload Land Photos ── -->
+          <div class="task-card task-locked">
+            <div class="task-icon-wrap locked">📷</div>
+            <div class="task-info">
+              <div class="task-name">Upload Land Photos</div>
+              <div class="task-desc">Take 3 photos of prepared ridges &amp; furrows</div>
+              <div class="task-pts-row">
+                <span class="chip chip-grey">+15 Qty pts</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-lock">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Task 4: LOCKED — Record Finish Date ── -->
+          <div class="task-card task-locked">
+            <div class="task-icon-wrap locked">📅</div>
+            <div class="task-info">
+              <div class="task-name">Record Finish Date</div>
+              <div class="task-desc">Capture when land preparation was completed</div>
+              <div class="task-pts-row">
+                <span class="chip chip-grey">+5 Qty pts</span>
+              </div>
+            </div>
+            <div class="task-status">
+              <div class="status-lock">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/>
+                  <path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /task-list -->
+
+        <!-- ── Partner Verification Note ── -->
+        <div class="partner-note">
+          <div class="partner-note-icon">⚠️</div>
+          <div>
+            <div class="partner-note-title">Partner Verification Required</div>
+            <div class="partner-note-body">Your Field Officer will visit to check if ridges are formed correctly before you can proceed to Sowing Day.</div>
+          </div>
+        </div>
+
+        <!-- ── CTA ── -->
+        <div style="padding:0 16px 8px;">
+          <a href="06-yes-no.html">
+            <button class="btn btn-primary btn-full">Confirm Area Prepared →</button>
+          </a>
+        </div>
+
+      </div><!-- /screen-content -->
+
+      <!-- ── Bottom Nav ── -->
+      <div class="bottom-nav">
+        <a href="02-home.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="03-level-detail.html" class="nav-item active">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>My Farm</span>
+        </a>
+        <a href="09-leaderboard.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Leaderboard</span>
+        </a>
+        <a href="10-profile.html" class="nav-item">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Profile</span>
+        </a>
+      </div>
+
+    </div><!-- /step-screen -->
+  </div><!-- /phone-screen -->
+</div><!-- /phone-frame -->
+
+<!-- ── Page Navigation ── -->
+<div style="text-align:center;margin-top:28px;font-family:var(--font-head);">
+  <a href="01-onboarding.html" style="color:#1B6B2F;font-weight:600;">← Onboarding</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="step-03-sowing.html" style="color:#1B6B2F;font-weight:600;">Next: Step 3 Sowing →</a>
+</div>
+
+</body>
+</html>

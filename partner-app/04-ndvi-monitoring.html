@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner App — NDVI Satellite Monitoring | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%); }
+.ndvi-screen { background:#0F172A; min-height:812px; position:relative; color:#fff; }
+.ndvi-header { background:linear-gradient(135deg,#0F172A,#1E293B); padding:44px 16px 20px; border-bottom:1px solid rgba(255,255,255,.1); }
+
+/* NDVI Map */
+.ndvi-map { position:relative; width:100%; height:200px; background:linear-gradient(135deg,#0D2B1A,#1B4A2A); overflow:hidden; border-radius:0; }
+.map-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:20px 20px; }
+.ndvi-patch { position:absolute; border-radius:4px; opacity:.85; }
+.patch-healthy { background:radial-gradient(circle,#22C55E,#16A34A); }
+.patch-warning { background:radial-gradient(circle,#EAB308,#CA8A04); }
+.patch-stress  { background:radial-gradient(circle,#EF4444,#DC2626); }
+.patch-drought { background:radial-gradient(circle,#F97316,#EA580C); }
+.map-legend { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,.7); border-radius:8px; padding:6px 10px; display:flex; gap:10px; }
+.legend-item { display:flex; align-items:center; gap:4px; font-size:9px; color:#fff; }
+.legend-dot { width:8px; height:8px; border-radius:50%; }
+.sat-badge { position:absolute; top:8px; left:8px; background:rgba(0,0,0,.7); border-radius:20px; padding:4px 10px; font-size:10px; font-weight:700; color:#22C55E; display:flex; align-items:center; gap:4px; }
+.pulse-dot { width:6px; height:6px; border-radius:50%; background:#22C55E; animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+
+/* Farm cards */
+.farm-ndvi-card { background:rgba(255,255,255,.06); border-radius:14px; padding:14px; margin-bottom:10px; border:1px solid rgba(255,255,255,.1); }
+.farm-ndvi-card.alert { border-color:rgba(239,68,68,.5); background:rgba(239,68,68,.08); }
+.farm-ndvi-card.warning { border-color:rgba(234,179,8,.4); background:rgba(234,179,8,.06); }
+.ndvi-score-bar { height:6px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; margin-top:8px; }
+.ndvi-bar-fill { height:100%; border-radius:3px; }
+
+/* Alert card */
+.alert-banner { background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(220,38,38,.1)); border:1px solid rgba(239,68,68,.4); border-radius:14px; padding:14px; margin-bottom:12px; }
+.section-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:rgba(255,255,255,.5); margin-bottom:10px; }
+
+/* Tab bar */
+.ndvi-tabs { display:flex; gap:0; border-bottom:1px solid rgba(255,255,255,.1); }
+.ndvi-tab { flex:1; padding:10px; text-align:center; font-size:12px; font-weight:600; color:rgba(255,255,255,.5); cursor:pointer; }
+.ndvi-tab.active { color:#22C55E; border-bottom:2px solid #22C55E; }
+
+/* Bottom nav dark */
+.bottom-nav-dark { position:absolute; bottom:0; left:0; right:0; height:80px; background:#0F172A; border-top:1px solid rgba(255,255,255,.1); display:flex; align-items:center; padding:0 8px 16px; }
+.nav-item-dark { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:11px; font-weight:500; color:rgba(255,255,255,.4); }
+.nav-item-dark.active { color:#22C55E; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#94A3B8;margin-bottom:12px;">Partner — NDVI Satellite Monitor</p>
+  <div class="phone-frame" style="background:#0F172A;">
+    <div class="phone-notch" style="background:#0F172A;"></div>
+    <div class="phone-screen">
+      <div class="ndvi-screen">
+
+        <!-- Header -->
+        <div class="ndvi-header">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <a href="01-dashboard.html"><div style="background:rgba(255,255,255,.1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;">←</div></a>
+            <div style="flex:1;">
+              <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:1px;">Satellite Intelligence</div>
+              <div style="font-family:var(--font-head);font-size:17px;font-weight:800;">🛰️ NDVI Monitoring</div>
+            </div>
+            <div style="background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);border-radius:20px;padding:6px 12px;font-size:11px;font-weight:700;color:#22C55E;">LIVE</div>
+          </div>
+          <!-- Summary row -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:#22C55E;">19</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.6);">Healthy</div>
+            </div>
+            <div style="background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.25);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:#EAB308;">9</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.6);">Watch</div>
+            </div>
+            <div style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:#EF4444;">6</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.6);">Critical</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Satellite Map -->
+        <div class="ndvi-map">
+          <div class="map-grid"></div>
+          <!-- Farm patches - healthy -->
+          <div class="ndvi-patch patch-healthy" style="width:28px;height:22px;top:30px;left:40px;"></div>
+          <div class="ndvi-patch patch-healthy" style="width:22px;height:18px;top:80px;left:90px;"></div>
+          <div class="ndvi-patch patch-healthy" style="width:32px;height:24px;top:50px;left:160px;"></div>
+          <div class="ndvi-patch patch-healthy" style="width:20px;height:16px;top:120px;left:200px;"></div>
+          <div class="ndvi-patch patch-healthy" style="width:26px;height:20px;top:140px;left:60px;"></div>
+          <div class="ndvi-patch patch-healthy" style="width:24px;height:18px;top:100px;left:280px;"></div>
+          <!-- Warning patches -->
+          <div class="ndvi-patch patch-warning" style="width:24px;height:20px;top:60px;left:120px;"></div>
+          <div class="ndvi-patch patch-warning" style="width:20px;height:16px;top:110px;left:240px;"></div>
+          <div class="ndvi-patch patch-warning" style="width:26px;height:20px;top:30px;left:300px;"></div>
+          <!-- Stress/Alert patches -->
+          <div class="ndvi-patch patch-stress" style="width:22px;height:18px;top:90px;left:150px;animation:pulse 1.5s ease-in-out infinite;"></div>
+          <div class="ndvi-patch patch-drought" style="width:20px;height:16px;top:40px;left:220px;animation:pulse 1.5s .3s ease-in-out infinite;"></div>
+          <div class="ndvi-patch patch-stress" style="width:18px;height:14px;top:150px;left:310px;animation:pulse 1.5s .6s ease-in-out infinite;"></div>
+          <!-- Satellite badge -->
+          <div class="sat-badge"><div class="pulse-dot"></div>SENTINEL-2 · Updated 2h ago</div>
+          <!-- Legend -->
+          <div class="map-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#22C55E;"></div>Healthy</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#EAB308;"></div>Watch</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div>Stress</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#F97316;"></div>Drought</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="ndvi-tabs">
+          <div class="ndvi-tab active">🚨 Alerts (6)</div>
+          <div class="ndvi-tab">All Farms (34)</div>
+          <div class="ndvi-tab">Drought</div>
+        </div>
+
+        <div class="screen-content" style="padding:14px;background:#0F172A;padding-bottom:90px;">
+
+          <!-- Critical alerts section -->
+          <div class="section-label">🔴 Critical — Action Required</div>
+
+          <!-- Alert card 1: FAW stress -->
+          <div class="farm-ndvi-card alert">
+            <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">
+              <div style="width:40px;height:40px;background:rgba(239,68,68,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🐛</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;">Ramesh Kumar — Farm K-2241</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;">Akola Block B-7 · Step 5 FAW Stage</div>
+              </div>
+              <div style="background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;color:#EF4444;">NDVI 0.21</div>
+            </div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:10px;line-height:1.5;">⚠️ <strong>FAW Infestation Detected:</strong> Greenness index dropped 34% in last 5 days. Immediate spray of UPL Imamactin recommended. Farmer has NOT completed Step 5.</div>
+            <div class="ndvi-score-bar"><div class="ndvi-bar-fill" style="width:21%;background:linear-gradient(90deg,#EF4444,#DC2626);"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,.4);"><span>NDVI 0.21 (Critical)</span><span>Normal: 0.6–0.8</span></div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;height:34px;background:#EF4444;color:#fff;border-radius:20px;border:none;font-size:11px;font-weight:700;cursor:pointer;">📞 Call Farmer</button>
+              <button style="flex:1;height:34px;background:rgba(255,255,255,.1);color:#fff;border-radius:20px;border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;cursor:pointer;">📋 Flag Step 5</button>
+            </div>
+          </div>
+
+          <!-- Alert card 2: Drought -->
+          <div class="farm-ndvi-card alert" style="border-color:rgba(249,115,22,.5);background:rgba(249,115,22,.08);">
+            <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">
+              <div style="width:40px;height:40px;background:rgba(249,115,22,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🏜️</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;">Suresh Patil — Farm K-1887</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;">Wardha Block C-3 · Step 6 Weedicide</div>
+              </div>
+              <div style="background:rgba(249,115,22,.2);border:1px solid rgba(249,115,22,.4);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;color:#F97316;">NDVI 0.18</div>
+            </div>
+            <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:10px;line-height:1.5;">🏜️ <strong>Drought Stress Detected:</strong> Dry patch identified in north-east corner (est. 0.8 acres). Soil moisture critically low. Farmer using flood irrigation — suggest switching to drip.</div>
+            <div class="ndvi-score-bar"><div class="ndvi-bar-fill" style="width:18%;background:linear-gradient(90deg,#F97316,#EA580C);"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,.4);"><span>NDVI 0.18 (Drought)</span><span>Normal: 0.6–0.8</span></div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;height:34px;background:#F97316;color:#fff;border-radius:20px;border:none;font-size:11px;font-weight:700;cursor:pointer;">📞 Call Farmer</button>
+              <button style="flex:1;height:34px;background:rgba(255,255,255,.1);color:#fff;border-radius:20px;border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;cursor:pointer;">🚜 Schedule Visit</button>
+            </div>
+          </div>
+
+          <!-- Watch section -->
+          <div class="section-label" style="margin-top:6px;">🟡 Watch — Monitor Closely</div>
+
+          <!-- Watch card 1 -->
+          <div class="farm-ndvi-card warning">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div style="width:36px;height:36px;background:rgba(234,179,8,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌿</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:#fff;">Mohan Yadav — Farm K-3012</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.5);">Amravati Block A-2 · Step 7 Basal</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:800;color:#EAB308;">0.44</div>
+                <div style="font-size:10px;color:rgba(255,255,255,.4);">NDVI</div>
+              </div>
+            </div>
+            <div class="ndvi-score-bar" style="margin-top:10px;"><div class="ndvi-bar-fill" style="width:44%;background:linear-gradient(90deg,#EAB308,#CA8A04);"></div></div>
+            <div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;">Slight nitrogen deficiency detected. Monitor for 3 days. Recommend additional urea at next basal dose.</div>
+          </div>
+
+          <!-- Watch card 2 -->
+          <div class="farm-ndvi-card warning">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div style="width:36px;height:36px;background:rgba(234,179,8,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌾</div>
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:#fff;">Priya Deshpande — Farm K-2756</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.5);">Yavatmal Block D-1 · Step 5 FAW</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:800;color:#EAB308;">0.39</div>
+                <div style="font-size:10px;color:rgba(255,255,255,.4);">NDVI</div>
+              </div>
+            </div>
+            <div class="ndvi-score-bar" style="margin-top:10px;"><div class="ndvi-bar-fill" style="width:39%;background:linear-gradient(90deg,#EAB308,#CA8A04);"></div></div>
+            <div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;">Early FAW signs. Farmer has completed Step 5 spray. Watch if NDVI recovers over next 7 days.</div>
+          </div>
+
+          <!-- NDVI Info card -->
+          <div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:14px;margin-top:6px;">
+            <div style="font-family:var(--font-head);font-size:12px;font-weight:700;color:#60A5FA;margin-bottom:8px;">🛰️ How NDVI Works</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.65);line-height:1.7;">
+              NDVI (Normalized Difference Vegetation Index) measures plant greenness using Sentinel-2 satellite imagery. Updated every 5 days.<br><br>
+              <span style="color:#22C55E;">■</span> 0.6–0.8: Healthy crop &nbsp;
+              <span style="color:#EAB308;">■</span> 0.4–0.6: Watch zone<br>
+              <span style="color:#F97316;">■</span> 0.2–0.4: Drought/stress &nbsp;
+              <span style="color:#EF4444;">■</span> &lt;0.2: Critical
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Nav Dark -->
+        <div class="bottom-nav-dark">
+          <a href="01-dashboard.html" class="nav-item-dark" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="02-approval.html" class="nav-item-dark" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Approvals</span>
+          </a>
+          <a href="03-farm-monitor.html" class="nav-item-dark" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Farms</span>
+          </a>
+          <a href="04-ndvi-monitoring.html" class="nav-item-dark active" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>NDVI</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="03-farm-monitor.html" style="color:#94A3B8;font-weight:600;">← Farm Monitor</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="../index.html" style="color:#94A3B8;font-weight:600;">Back to Index</a>
+</div>
+</body>
+</html>

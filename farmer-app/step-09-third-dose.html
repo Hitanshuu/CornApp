@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmer App — Step 9: Third Nutrient Dose | Nurture.Farm</title>
+<link rel="stylesheet" href="../assets/styles/global.css">
+<style>
+body { display:flex; justify-content:center; min-height:100vh; padding:40px 20px; background:linear-gradient(135deg,#E8F5EB,#FEF9E7); }
+.step-screen { background:#F8FAFC; min-height:812px; position:relative; }
+.step-header { background:linear-gradient(135deg,#1B6B2F,#2E9944); padding:44px 20px 24px; color:#fff; }
+.back-btn { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#fff; opacity:.85; margin-bottom:14px; background:rgba(255,255,255,.15); border-radius:20px; padding:6px 12px; }
+.step-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.2); border-radius:20px; padding:4px 12px; font-size:12px; font-weight:600; margin-bottom:10px; }
+.step-title { font-family:var(--font-head); font-size:22px; font-weight:800; margin-bottom:4px; line-height:1.2; }
+.step-sub { font-size:13px; opacity:.8; margin-bottom:14px; }
+.progress-row { display:flex; align-items:center; gap:10px; }
+.progress-bar-track { flex:1; height:7px; background:rgba(255,255,255,.25); border-radius:4px; overflow:hidden; }
+.progress-bar-fill { height:100%; background:#fff; border-radius:4px; }
+.pts-banner { background:rgba(255,255,255,.12); border-radius:12px; padding:10px 14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; }
+
+.screen-content { padding:16px; padding-bottom:96px; overflow-y:auto; }
+.screen-content::-webkit-scrollbar { display:none; }
+
+/* Task cards */
+.task-card { border-radius:16px; padding:16px; margin-bottom:12px; position:relative; overflow:hidden; }
+.task-card.task-done { background:#E8F5EB; border-left:3px solid #1B6B2F; }
+.task-card.task-active { background:#fff; border:2px solid #F5C518; box-shadow:0 0 0 3px rgba(245,197,24,.15); }
+.task-card.task-locked { background:#F8FAFC; border:1.5px solid #E2E8F0; opacity:.65; }
+.task-row { display:flex; align-items:flex-start; gap:12px; }
+.task-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.task-icon.done { background:#C6EAC9; }
+.task-icon.active { background:#FEF9E7; }
+.task-icon.locked { background:#F1F5F9; }
+.task-info { flex:1; }
+.task-name { font-family:var(--font-head); font-size:14px; font-weight:700; color:#1E293B; }
+.task-desc { font-size:12px; color:#64748B; margin-top:3px; line-height:1.45; }
+.task-pts-row { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; }
+.task-status { flex-shrink:0; }
+.check-circle { width:24px; height:24px; background:#1B6B2F; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.arrow-circle { width:24px; height:24px; background:#F5C518; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.lock-circle { width:24px; height:24px; background:#E2E8F0; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.done-bar { position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#2E9944,#F7D040); border-radius:0 0 16px 16px; }
+
+/* Input mockup */
+.input-mockup { background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px 12px; margin-top:10px; }
+.input-row { display:flex; align-items:center; justify-content:space-between; padding:5px 0; font-size:12px; color:#64748B; }
+.input-row span { font-weight:600; color:#1E293B; }
+.input-val { color:#94A3B8; font-style:italic; }
+
+/* Done confirmed mockup */
+.done-mockup { background:#C6EAC9; border:1.5px solid #2E9944; border-radius:10px; padding:9px 12px; margin-top:10px; display:flex; align-items:center; gap:8px; }
+.done-mockup-text { font-size:12px; font-weight:600; color:#1B6B2F; }
+
+/* Info cards */
+.info-card-green { background:#E8F5EB; border:1.5px solid #B8E6C1; border-radius:14px; padding:14px; margin-bottom:12px; }
+.fo-note { background:#EFF6FF; border-radius:12px; padding:14px; border:1px solid #BFDBFE; margin-bottom:12px; display:flex; gap:10px; align-items:flex-start; }
+
+/* Sub note */
+.sub-note { font-size:11px; color:#64748B; font-style:italic; margin-top:5px; line-height:1.4; }
+
+/* Bottom nav */
+.bottom-nav { position:absolute; bottom:0; left:0; right:0; height:80px; background:#fff; border-top:1.5px solid #E2E8F0; display:flex; align-items:center; padding:0 8px 16px; }
+.nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px 0; font-size:11px; font-weight:500; color:#94A3B8; }
+.nav-item.active { color:#1B6B2F; }
+</style>
+</head>
+<body>
+<div>
+  <p style="text-align:center;font-family:var(--font-head);font-weight:600;color:#1B6B2F;margin-bottom:12px;">Step 9 — Third Nutrient Dose</p>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="step-screen">
+
+        <!-- Header -->
+        <div class="step-header">
+          <a href="step-08-optional-spray.html"><div class="back-btn">← Step 8 Optional Spray</div></a>
+          <div class="step-badge">🌾 Step 9 · 50-55 DAS</div>
+          <div class="step-title">Third Nutrient Dose</div>
+          <div class="step-sub">Final boost before harvest</div>
+          <div class="progress-row">
+            <div class="progress-bar-track"><div class="progress-bar-fill" style="width:33%;"></div></div>
+            <span style="font-size:13px;font-weight:700;opacity:.9;">1/3 tasks</span>
+          </div>
+          <div class="pts-banner">
+            <div>
+              <div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;font-weight:600;">Points Available</div>
+              <div style="font-family:var(--font-head);font-size:18px;font-weight:800;margin-top:2px;">+35 Qty · +₹1,400</div>
+            </div>
+            <div style="font-size:28px;">🎯</div>
+          </div>
+        </div>
+
+        <div class="screen-content">
+
+          <!-- Task 1: DONE -->
+          <div class="task-card task-done">
+            <div class="task-row">
+              <div class="task-icon done">🧪</div>
+              <div class="task-info">
+                <div class="task-name">Third Urea Dose</div>
+                <div class="task-desc">Applied: 25 kg Urea per acre on May 18, 2025</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-green">+15 Qty pts ✓</span>
+                  <span class="chip chip-green">+₹600 ✓</span>
+                </div>
+                <!-- Done confirmed mockup -->
+                <div class="done-mockup">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#1B6B2F"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="done-mockup-text">Urea applied: 25 kg/acre ✓</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div class="check-circle">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="done-bar"></div>
+          </div>
+
+          <!-- Task 2: ACTIVE -->
+          <a href="06-yes-no.html" style="text-decoration:none;">
+            <div class="task-card task-active">
+              <div class="task-row">
+                <div class="task-icon active">🪨</div>
+                <div class="task-info">
+                  <div class="task-name">Optional Potash Application</div>
+                  <div class="task-desc">Did you apply Potash in this stage?</div>
+                  <div class="task-pts-row">
+                    <span class="chip chip-yellow">+10 Qty pts</span>
+                    <span class="chip chip-yellow">+₹400</span>
+                  </div>
+                  <div class="sub-note">If YES: enter qty of Potash applied (recommended: 20 kg/acre)</div>
+                  <!-- Input mockup -->
+                  <div class="input-mockup">
+                    <div class="input-row">
+                      <span>Potash</span>
+                      <span class="input-val">___ kg/acre</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="task-status">
+                  <div class="arrow-circle">
+                    <svg width="10" height="10" fill="none" viewBox="0 0 10 10"><path d="M3.5 2l3 3-3 3" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Task 3: LOCKED -->
+          <div class="task-card task-locked">
+            <div class="task-row">
+              <div class="task-icon locked">📷</div>
+              <div class="task-info">
+                <div class="task-name">Application Photo</div>
+                <div class="task-desc">Upload confirmation photo of nutrient application</div>
+                <div class="task-pts-row">
+                  <span class="chip chip-grey">+10 Qty pts</span>
+                  <span class="chip chip-grey">+₹400</span>
+                </div>
+              </div>
+              <div class="task-status">
+                <div class="lock-circle">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#94A3B8" stroke-width="2"/><path d="M8 11V7a4 4 0 118 0v4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasseling Info Card -->
+          <div class="info-card-green">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:20px;">🌽</div>
+              <div>
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#1B6B2F;">Tasseling Stage Alert</div>
+                <div style="font-size:12px;color:#166534;margin-top:3px;line-height:1.5;">Your corn is in tasseling stage — most critical period! Proper nutrients now directly impact final yield. Stay on schedule.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FO Note -->
+          <div class="fo-note">
+            <div style="font-size:20px;">👨‍🌾</div>
+            <div>
+              <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#1D4ED8;">Field Officer Note</div>
+              <div style="font-size:12px;color:#1E40AF;margin-top:3px;line-height:1.45;">Third dose timing is critical. Apply between 50-55 DAS for maximum effectiveness. Your FO is monitoring via satellite.</div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <a href="06-yes-no.html">
+            <button class="btn btn-primary btn-full">Record Potash Application →</button>
+          </a>
+
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <a href="02-home.html" class="nav-item" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="#" class="nav-item active" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1B6B2F" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            <span style="color:#1B6B2F;">My Farm</span>
+          </a>
+          <a href="#" class="nav-item" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><path d="M8 6l4-4 4 4M12 2v10M3 20h18M5 20V10M10 20V14M14 20V14M19 20V10"/></svg>
+            <span>Leaderboard</span>
+          </a>
+          <a href="#" class="nav-item" style="text-decoration:none;">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:32px;font-family:var(--font-head);">
+  <a href="step-08-optional-spray.html" style="color:#1B6B2F;font-weight:600;">← Step 8 Optional Spray</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="step-10-harvest.html" style="color:#1B6B2F;font-weight:600;">Next: Step 10 Harvest →</a>
+</div>
+</body>
+</html>
